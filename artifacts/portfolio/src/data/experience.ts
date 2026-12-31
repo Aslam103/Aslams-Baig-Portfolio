@@ -2,80 +2,86 @@ export interface ExperienceItem {
   title: string;
   company: string;
   period: string;
+  /** Length of the role as stated on the résumé; left out where it is not known. */
+  years?: number;
   description: string;
-  color: string;
 }
 
 export const experience: ExperienceItem[] = [
   {
-    title: "Technical Training & Learning Systems",
-    company: "TWG International, Abids, Hyderabad",
-    period: "2025 – Present",
-    description: "Designing technical training programs and building outcomes-first learning cohorts.",
-    color: "cyan"
-  },
-  {
-    title: "Office Coordinator & Administrative Executive",
-    company: "Zakat Center India – Hyderabad Unit",
-    period: "2 Years",
+    title: "Group coordination",
+    company: "Capital Group, Hyderabad",
+    period: "Current",
     description:
-      "Managed day-to-day office administration, documentation, and operational activities. Handled accounting records, vouchers, expense tracking, and financial reconciliation. Coordinated events, educational programs, and skill development initiatives. Organized interviews and conducted Level 1 & Level 2 candidate/beneficiary screening and document verification. Provided counselling and support to beneficiaries for education, self-employment, and skill development programs. Maintained reports, databases, and MIS using Microsoft Excel and Google Sheets.",
-    color: "violet"
+      "Coordinating across approximately 15 companies, with different teams and leadership.",
   },
   {
-    title: "Digital Marketing Specialist",
-    company: "Freelance",
+    title: "Technical training and learning systems",
+    company: "TWG International, Hyderabad",
+    period: "From 2025",
+    description:
+      "Technical training programmes and course design across data analytics, AI tools and digital skills.",
+  },
+  {
+    title: "Office coordinator and administrator",
+    company: "Zakat Center India, Hyderabad",
     period: "2 years",
-    description: "Lifted social engagement 30% through visual storytelling and video.",
-    color: "blue"
+    years: 2,
+    description:
+      "Daily operations, accounts and reconciliation, events and skill programmes, interviews, and counselling for beneficiaries.",
   },
   {
-    title: "Computer Instructor",
+    title: "Computer instructor",
     company: "Sunrise English Medium School",
     period: "2 years",
-    description: "Taught ICT and Science (Grades 5-8) emphasizing hands-on computer labs.",
-    color: "violet"
+    years: 2,
+    description: "ICT, computer science and science for grades 5 to 8.",
   },
   {
     title: "Teacher",
     company: "Crescent English Medium School",
     period: "3 years",
-    description: "Instructed students in computer basics and ICT curriculum (Grades 5-10).",
-    color: "violet"
+    years: 3,
+    description: "Computer basics and ICT for grades 5 to 10.",
   },
   {
     title: "Teacher",
     company: "Jamia Darul Huda English Medium School",
     period: "1 year",
-    description: "Taught Social Studies utilizing interactive learning methodologies (Grades 4-10).",
-    color: "violet"
+    years: 1,
+    description: "Social studies for grades 4 to 10.",
   },
   {
-    title: "Tutor",
-    company: "Photon Institute",
-    period: "Various",
-    description: "Tutored students in Social Studies and Computer Science fundamentals.",
-    color: "cyan"
-  },
-  {
-    title: "Lab Assistant",
-    company: "Elegant IT, Yavatmal",
+    title: "Assistant manager and accountant",
+    company: "MMI Book Distribution, sub depot",
     period: "2 years",
-    description: "Maintained lab equipment and assisted students with practical technical tasks.",
-    color: "cyan"
+    years: 2,
+    description: "Stock distribution and depot accounts.",
   },
   {
-    title: "Assistant Manager + Accountant",
-    company: "MMI Book Distribution Sub Depot",
+    title: "Digital marketing",
+    company: "Freelance",
     period: "2 years",
-    description: "Managed inventory distribution and full-cycle depot accounting.",
-    color: "yellow"
+    years: 2,
+    description: "Social media, visual content and video for clients.",
   },
   {
-    title: "PC Repair & Networking Specialist",
+    title: "PC repair and networking",
     company: "Freelance",
     period: "10 years",
-    description: "Cut small-business downtime 40% across 10 years of network and PC support.",
-    color: "blue"
-  }
+    years: 10,
+    description: "Hardware, printers and networks for small businesses.",
+  },
+  {
+    title: "Lab assistant",
+    company: "Elegant IT, Yavatmal",
+    period: "2 years",
+    years: 2,
+    description: "Lab equipment and practical help for students.",
+  },
+];
+
+export const qualifications = [
+  { name: "MS-CIT", detail: "Maharashtra State Certificate in Information Technology, 84%" },
+  { name: "ADFA", detail: "Advanced Diploma in Financial Accounting and Auditing" },
 ];

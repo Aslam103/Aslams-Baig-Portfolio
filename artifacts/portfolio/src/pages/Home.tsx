@@ -1,55 +1,48 @@
 import { useState } from "react";
-import { Navigation } from "@/components/portfolio/Navigation";
-import { Hero } from "@/components/portfolio/Hero";
-import { About } from "@/components/portfolio/About";
-import { Projects } from "@/components/portfolio/Projects";
-import { Skills } from "@/components/portfolio/Skills";
-import { CurrentRole } from "@/components/portfolio/CurrentRole";
-import { Courses } from "@/components/portfolio/Courses";
-import { LearningPath } from "@/components/portfolio/LearningPath";
-import { Experience } from "@/components/portfolio/Experience";
-import { TeachingPhilosophy } from "@/components/portfolio/TeachingPhilosophy";
-import { Certifications } from "@/components/portfolio/Certifications";
-import { Innovation } from "@/components/portfolio/Innovation";
-import { Ongoing } from "@/components/portfolio/Ongoing";
-import { Upcoming } from "@/components/portfolio/Upcoming";
-import { Documents } from "@/components/portfolio/Documents";
-import { Resources } from "@/components/portfolio/Resources";
-import { SocialEcosystem } from "@/components/portfolio/SocialEcosystem";
-import { Testimonials } from "@/components/portfolio/Testimonials";
-import { ChatbotSection } from "@/components/portfolio/Chatbot";
-import { Contact, Footer } from "@/components/portfolio/Contact";
+import { Cursor } from "@/components/fx/Cursor";
+import { useReveal } from "@/components/fx/useReveal";
+import { Header } from "@/components/site/Header";
+import { Hero } from "@/components/site/Hero";
+import { Story } from "@/components/site/Story";
+import { Now } from "@/components/site/Now";
+import { FieldMap } from "@/components/site/FieldMap";
+import { CaseStudies } from "@/components/site/CaseStudies";
+import { Tools } from "@/components/site/Tools";
+import { Teaching } from "@/components/site/Teaching";
+import { Ideas } from "@/components/site/Ideas";
+import { Experience } from "@/components/site/Experience";
+import { Library } from "@/components/site/Library";
+import { Testimonials } from "@/components/site/Testimonials";
+import { Assistant } from "@/components/site/Assistant";
+import { Contact, Footer } from "@/components/site/Contact";
+import type { FieldId } from "@/data/fields";
 
 export default function Home() {
-  const [dashboardMode, setDashboardMode] = useState(false);
+  // Shared so that a word chosen in the hero opens the map on that field.
+  const [field, setField] = useState<FieldId | null>(null);
+
+  useReveal();
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <Navigation dashboardMode={dashboardMode} setDashboardMode={setDashboardMode} />
-
-      <main>
-        <Hero />
-        <About />
-        <Projects />
-        <Skills />
-        <CurrentRole />
-        <Courses />
-        <LearningPath />
+    <>
+      <Cursor />
+      <Header />
+      <main id="main">
+        <Hero onSelect={setField} />
+        <Story />
+        <Now />
+        <FieldMap selected={field} onSelect={setField} />
+        <CaseStudies />
+        <Tools />
+        <Teaching />
+        <Ideas />
         <Experience />
-        <TeachingPhilosophy />
-        <Certifications />
-        <Innovation />
-        <Ongoing />
-        <Upcoming />
-        <Documents />
-        <Resources />
-        <SocialEcosystem />
+        <Library />
         <Testimonials />
-        <ChatbotSection />
+        <Assistant />
         <Contact />
       </main>
-
       <Footer />
-    </div>
+    </>
   );
 }

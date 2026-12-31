@@ -1,35 +1,41 @@
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mirza Aslam Baig: Business. Technology. People. Ideas.</title>
     <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1"
+      name="description"
+      content="Mirza Aslam Baig connects business thinking, technology, education and people to build practical systems. Based in Hyderabad, India."
     />
-
-    <!-- Website Title -->
-    <title>Mirza Aslam Baig — AI Portfolio</title>
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
-
-    <!-- Optional (recommended) -->
-    <link rel="shortcut icon" href="/favicon.ico" />
-
-    <!-- Google Fonts -->
+    <meta name="theme-color" content="#f7f3ea" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Mirza Aslam Baig: Business. Technology. People. Ideas." />
+    <meta
+      property="og:description"
+      content="Coordination across companies, software and automation projects, teaching, and two YouTube channels."
+    />
+    <meta property="og:image" content="/opengraph.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Piazzolla:opsz,wght@8..30,500;8..30,700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      // Set the saved theme before first paint so the page does not flash.
+      try {
+        if (localStorage.getItem("mab.theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch {}
+    </script>
   </head>
-
   <body>
     <div id="root"></div>
-
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

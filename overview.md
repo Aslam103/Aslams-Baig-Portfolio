@@ -1,6 +1,6 @@
 # Workspace
 
-Created by Aslam Baig (7387292087), Designed by Aslam7387292087.
+Created and maintained by Mirza Aslam Baig.
 
 ## Overview
 
@@ -20,7 +20,7 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 
 ## Artifacts
 
-- `artifacts/portfolio` — Mirza Aslam Baig's personal AI portfolio + ecosystem dashboard (react-vite, single-page, dark-first, frontend-only). Data-driven: all content lives in `src/data/` (personalInfo, projects, courses, experience, achievements, systems, learningPath, socialLinks, qrLinks, **resume**). Sections: Hero (with floating stat badges + specialty chips), Projects, Skills, CurrentRole (TWG International), Courses (categorized: Core/Specialization/Modular with tabs filter), LearningPath (Beginner→Expert progression), Experience, TeachingPhilosophy, Innovation (AI Systems), Ongoing, Upcoming, Documents (single ATS-optimized resume generated on demand via `src/lib/generateResume.ts` using jsPDF — no PDFs shipped), SocialEcosystem (GitHub/YouTube/Instagram/Facebook + QR codes for Portfolio/YouTube/WhatsApp), Chatbot, Contact. Chatbot falls back to a local rule-based responder; set `VITE_N8N_WEBHOOK_URL` to connect it to an n8n webhook later. **Privacy hard rule**: phone (`+91 7387292087`) and email (`mbaslambaig9@gmail.com`) live ONLY in `src/data/personalInfo.ts` and are exposed only inside Contact.tsx's blur+reveal dialog. Location: Old City, Hyderabad, India. WhatsApp: https://wa.me/917387292087. The previously-used secondary phone `+91 9423292087` has been fully removed. QR codes generated client-side via `qrcode` package; resume PDF generated client-side via `jspdf`.
+- `artifacts/portfolio`: Mirza Aslam Baig's public portfolio plus the `/admin` panel (react-vite, single page, light by default with an optional dark theme). Public content lives in `src/data/` (personalInfo, fields, caseStudies, channels, experience, courses, documents, testimonials, resume, socialLinks); sections live in `src/components/site/`, effects in `src/components/fx/`. Documents and testimonials added in `/admin` are kept in that browser's storage and merged into the page; the testimonials section stays hidden while there are none. The résumé PDF is generated in the browser by `src/lib/generateResume.ts`. The chat section uses fixed answers unless `VITE_N8N_WEBHOOK_URL` is set. **Content rule**: no invented numbers, certificates, testimonials or titles. **Privacy rule**: everything in `src/` ships in the public bundle, so no phone number, birth date or home address belongs there; the email address is shown only on request.
 
 ## Key Commands
 

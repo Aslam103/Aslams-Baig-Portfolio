@@ -437,6 +437,12 @@ export default function Admin() {
     }
   };
 
+  // The public site is light by default; the admin panel is designed dark.
+  useEffect(() => {
+    document.documentElement.classList.add("dark");
+    return () => document.documentElement.classList.remove("dark");
+  }, []);
+
   useEffect(() => {
     if (!authenticated) return;
     void loadContent().catch(() => {

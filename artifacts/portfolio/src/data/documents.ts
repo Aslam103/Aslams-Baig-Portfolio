@@ -22,9 +22,9 @@ export interface DocumentItem {
 export const documents: DocumentItem[] = [
   {
     id: "ats-resume",
-    title: "ATS-Optimized Resume",
+    title: "Résumé",
     description:
-      "Modern, ATS-friendly resume generated live from this portfolio's data — always up to date.",
+      "A one-file summary, generated from the same data as this page.",
     fileUrl: "dynamic:resume",
     thumbnail: "",
     category: "Resume",
