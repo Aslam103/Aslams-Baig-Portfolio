@@ -482,6 +482,67 @@
   }
 
   /* The rings around the round portrait. */
+  /* Company pages in a ring of screens: the front one faces the visitor, the
+     others turn away at their own angles. */
+  .screens {
+    position: relative;
+    height: clamp(15rem, 44vw, 31rem);
+    perspective: 1300px;
+    transform-style: preserve-3d;
+    touch-action: pan-y;
+  }
+  .screens li {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(74vw, 40rem);
+    --side: clamp(-1, var(--at), 1);
+    --far: max(var(--at), -1 * var(--at));
+    z-index: calc(10 - var(--far));
+    transform: translate(-50%, -50%) translateX(calc(var(--side) * 30% + var(--at) * 22%))
+      translateZ(calc(var(--far) * -9rem)) rotateY(calc(var(--side) * -34deg))
+      rotateZ(calc(var(--side) * 2deg));
+    transition:
+      transform 800ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 500ms;
+  }
+  .screens li[data-front="true"] > button {
+    transform: rotateY(calc(var(--px, 0) * 8deg)) rotateX(calc(var(--py, 0) * -6deg));
+  }
+  .screens li[data-gone="true"] {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .coin {
+    display: block;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow:
+      0 0 0 2px color-mix(in oklab, var(--band-ink) 80%, transparent),
+      0 10px 28px rgb(0 0 0 / 0.45);
+  }
+  .coin img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Two logos travel round the portrait, half a turn apart. */
+  .coin-path {
+    position: absolute;
+    inset: 1%;
+    pointer-events: none;
+    transform: rotate(var(--at));
+  }
+  .coin-path .coin {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: clamp(3.25rem, 5vw, 4.25rem);
+    aspect-ratio: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) rotate(calc(-1 * var(--at)));
+  }
   .orbit,
   .orbit-glow {
     position: absolute;
@@ -662,6 +723,57 @@
     50% {
       transform: translateY(4px);
     }
+  }
+  .coin-path {
+    animation: coin-round 36s linear infinite;
+  }
+  .coin-path .coin {
+    animation: coin-upright 36s linear infinite;
+  }
+  .coin-orbit:is(:hover, :focus-within) :is(.coin-path, .coin) {
+    animation-play-state: paused;
+  }
+  @keyframes coin-round {
+    from {
+      transform: rotate(var(--at));
+    }
+    to {
+      transform: rotate(calc(var(--at) + 1turn));
+    }
+  }
+  @keyframes coin-upright {
+    from {
+      transform: translate(-50%, -50%) rotate(calc(-1 * var(--at)));
+    }
+    to {
+      transform: translate(-50%, -50%) rotate(calc(-1 * var(--at) - 1turn));
+    }
+  }
+  /* In the corner a logo flies out, turns over once and lands again. */
+  .corner-coin {
+    animation: coin-fly 9s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--i) * 4.5s + 1s) infinite;
+  }
+  .corner-coin:is(:hover, :focus-visible) {
+    animation-play-state: paused;
+  }
+  @keyframes coin-fly {
+    0%,
+    28%,
+    100% {
+      transform: none;
+    }
+    10% {
+      transform: perspective(500px) translate(-3.5rem, -1.5rem) rotateY(180deg) scale(1.2);
+    }
+    20% {
+      transform: perspective(500px) translate(-1rem, -2.5rem) rotateY(360deg) scale(1.1);
+    }
+    27.9% {
+      transform: perspective(500px) rotateY(360deg);
+    }
+  }
+  .coin-preview {
+    animation: settle 320ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
   .orbit-metal {
     animation: turn 16s linear infinite;

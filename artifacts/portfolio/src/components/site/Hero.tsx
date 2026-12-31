@@ -5,6 +5,7 @@ import { Modal } from "@/components/fx/Modal";
 import { Name3D } from "@/components/fx/Name3D";
 import { PopOut, type PopOutCard } from "@/components/fx/PopOut";
 import { useTilt } from "@/components/fx/useTilt";
+import { OrbitingChannels } from "@/components/site/ChannelCoins";
 import { fields, work, type Field, type FieldId } from "@/data/fields";
 import { personalInfo } from "@/data/personalInfo";
 import { tone } from "@/data/tones";
@@ -138,6 +139,7 @@ export function Hero() {
               alt="Mirza Aslam Baig at a desk with a laptop"
               className="relative size-full rounded-full bg-band object-cover object-[50%_18%]"
             />
+            <OrbitingChannels />
             {(active || arrived) && <PopOut key={active ?? "me"} cards={cards} from={from} />}
           </div>
           <figcaption className="relative mt-5 text-center">
