@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { MessageCircle } from "lucide-react";
+import { Modal } from "@/components/fx/Modal";
 import { sendMessageToAI, type ChatMessage } from "@/lib/chatbot";
 
 const SUGGESTIONS = [
@@ -17,11 +19,12 @@ export function Assistant() {
   const [messages, setMessages] = useState<ChatMessage[]>([WELCOME]);
   const [input, setInput] = useState("");
   const [waiting, setWaiting] = useState(false);
+  const [open, setOpen] = useState(false);
   const log = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     log.current?.scrollTo({ top: log.current.scrollHeight });
-  }, [messages, waiting]);
+  }, [messages, waiting, open]);
 
   const send = async (text: string) => {
     const message = text.trim();
@@ -41,54 +44,57 @@ export function Assistant() {
   };
 
   return (
-    <section id="chatbot" className="section" aria-labelledby="chatbot-title">
-      <div className="shell grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-5">
-          <h2 id="chatbot-title" className="section-title">
-            Ask before you write
-          </h2>
-          <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-ink-2">
-            Short automatic answers, drawn from what is on this page.
-          </p>
-          <ul className="mt-8 grid justify-items-start gap-3">
-            {SUGGESTIONS.map((question) => (
-              <li key={question}>
-                <button
-                  type="button"
-                  onClick={() => void send(question)}
-                  disabled={waiting}
-                  className="link min-h-8 cursor-pointer text-left font-semibold text-emerald disabled:cursor-not-allowed disabled:text-ink-2"
-                >
-                  {question}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="flex h-[30rem] flex-col rounded-sm border border-rule lg:col-span-7">
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-haspopup="dialog"
+        className="btn btn-brass fixed bottom-4 right-4 z-30 gap-2 rounded-full max-sm:size-12 max-sm:p-0 shadow-lg"
+        data-testid="btn-chatbot-open"
+      >
+        <MessageCircle className="size-5" aria-hidden />
+        <span className="max-sm:sr-only">Ask</span>
+      </button>
+      <Modal open={open} onClose={() => setOpen(false)} label="Ask a question">
+        <h2 className="pr-12 font-display text-2xl font-medium">Ask a question</h2>
+        <p className="mt-1 text-band-ink-2">Short automatic answers, drawn from what is on this page.</p>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {SUGGESTIONS.map((question) => (
+            <li key={question}>
+              <button
+                type="button"
+                onClick={() => void send(question)}
+                disabled={waiting}
+                className="focus-mark min-h-10 cursor-pointer rounded-full border border-band-rule px-4 text-left hover:border-brass disabled:cursor-not-allowed"
+              >
+                {question}
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div className="flex h-[min(24rem,46svh)] flex-col">
           <div
             ref={log}
             role="log"
             aria-label="Conversation"
             tabIndex={0}
-            className="focus-mark flex flex-1 flex-col gap-4 overflow-y-auto p-5 md:p-7"
+            className="focus-mark flex flex-1 flex-col gap-4 overflow-y-auto py-5"
           >
             {messages.map((message, index) => (
               <p
                 key={index}
                 className={`max-w-[85%] whitespace-pre-line rounded-sm px-4 py-3 leading-relaxed ${
                   message.role === "user"
-                    ? "self-end bg-emerald text-emerald-ink"
-                    : "self-start bg-paper-2"
+                    ? "self-end bg-(image:--metal) text-band"
+                    : "self-start bg-band-rule"
                 }`}
               >
                 {message.content}
               </p>
             ))}
-            {waiting && <p className="text-ink-2">Writing an answer…</p>}
+            {waiting && <p className="text-band-ink-2">Writing an answer…</p>}
           </div>
-          <form onSubmit={submit} className="flex gap-3 border-t border-rule p-4">
+          <form onSubmit={submit} className="flex gap-3 border-t border-band-rule pt-4">
             <label htmlFor="chat-input" className="sr-only">
               Your question
             </label>
@@ -98,12 +104,12 @@ export function Assistant() {
               onChange={(event) => setInput(event.target.value)}
               placeholder="Type a question"
               autoComplete="off"
-              className="focus-mark h-12 min-w-0 flex-1 rounded-sm border border-ink-2 bg-paper px-4 placeholder:text-ink-2"
+              className="focus-mark h-12 min-w-0 flex-1 rounded-sm border border-band-ink-2 bg-transparent px-4 placeholder:text-band-ink-2"
               data-testid="input-chatbot"
             />
             <button
               type="submit"
-              className="btn"
+              className="btn btn-brass"
               disabled={waiting || !input.trim()}
               data-testid="btn-chatbot-send"
             >
@@ -111,7 +117,7 @@ export function Assistant() {
             </button>
           </form>
         </div>
-      </div>
-    </section>
+      </Modal>
+    </>
   );
 }

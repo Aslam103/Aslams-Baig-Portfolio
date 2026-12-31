@@ -1,139 +1,90 @@
-import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { flushSync } from "react-dom";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Briefcase, FileText, FolderKanban, GraduationCap, Mail, Network, Play, Wrench } from "lucide-react";
+import { ThemePicker } from "@/components/site/ThemePicker";
+import { QuickView } from "@/components/site/QuickView";
 import { personalInfo } from "@/data/personalInfo";
 
 const LINKS = [
-  { label: "Work", href: "#work" },
-  { label: "Teaching", href: "#teaching" },
-  { label: "Ideas", href: "#ideas" },
-  { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
+  { label: "Group", id: "now", icon: Network },
+  { label: "Experience", id: "experience", icon: Briefcase },
+  { label: "Projects", id: "work", icon: FolderKanban },
+  { label: "Skills", id: "tools", icon: Wrench },
+  { label: "Teaching", id: "teaching", icon: GraduationCap },
+  { label: "Videos", id: "ideas", icon: Play },
+  { label: "Résumé", id: "documents", icon: FileText },
+  { label: "Contact", id: "contact", icon: Mail },
 ];
 
-function useTheme() {
-  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === "dark");
-
-  const toggle = (event: MouseEvent<HTMLButtonElement>) => {
-    const next = !dark;
-    const root = document.documentElement;
-    const apply = () => {
-      if (next) root.dataset.theme = "dark";
-      else delete root.dataset.theme;
-      flushSync(() => setDark(next));
-    };
-    try {
-      localStorage.setItem("mab.theme", next ? "dark" : "light");
-    } catch {
-      // Private browsing: the choice lasts for this visit only.
+function useCurrentSection() {
+  const [current, setCurrent] = useState("top");
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) if (entry.isIntersecting) setCurrent(entry.target.id);
+      },
+      { rootMargin: "-30% 0px -70% 0px" },
+    );
+    for (const id of ["top", ...LINKS.map((link) => link.id)]) {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
     }
-    if (typeof document.startViewTransition !== "function") {
-      apply();
-      return;
-    }
-    const box = event.currentTarget.getBoundingClientRect();
-    root.style.setProperty("--tx", `${box.left + box.width / 2}px`);
-    root.style.setProperty("--ty", `${box.top + box.height / 2}px`);
-    document.startViewTransition(apply);
-  };
-
-  return { dark, toggle };
+    return () => observer.disconnect();
+  }, []);
+  return current;
 }
 
-const iconButton =
-  "focus-mark grid size-11 cursor-pointer place-items-center rounded-sm text-band-ink-2 hover:text-band-ink";
-
 export function Header() {
-  const { dark, toggle } = useTheme();
-  const [open, setOpen] = useState(false);
-  const menuButton = useRef<HTMLButtonElement>(null);
+  const current = useCurrentSection();
+  const list = useRef<HTMLUListElement>(null);
 
+  // Keep the button of the section being read inside the sliding row.
   useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      setOpen(false);
-      menuButton.current?.focus();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+    const row = list.current;
+    const link = row?.querySelector<HTMLElement>("[aria-current]");
+    if (!row) return;
+    row.scrollTo({
+      left: link ? link.offsetLeft - (row.clientWidth - link.offsetWidth) / 2 : 0,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+  }, [current]);
 
   return (
-    <header className="glass sticky top-0 z-40 -mb-[4.5rem] text-band-ink [--focus:var(--band-ink)]">
-      <a
-        href="#main"
-        className="btn absolute left-4 top-2 z-50 -translate-y-24 focus:translate-y-0"
-      >
+    <header className="glass sticky top-0 z-40 -mb-(--header) h-(--header) text-band-ink [--focus:var(--band-ink)]">
+      <a href="#main" className="btn absolute left-4 top-2 z-50 -translate-y-24 focus:translate-y-0">
         Skip to content
       </a>
-      <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
+      <div className="shell flex h-full flex-wrap content-center items-center justify-between gap-x-3 xl:flex-nowrap xl:gap-6">
         <a
           href="#top"
-          className="focus-mark font-display text-xl font-medium"
+          className="focus-mark whitespace-nowrap font-display text-lg font-medium sm:text-xl"
           data-testid="link-home"
         >
           {personalInfo.name}
         </a>
-
-        <div className="flex items-center gap-1">
-          <nav aria-label="Main" className="mr-4 hidden gap-8 lg:flex">
+        <nav aria-label="Main" className="order-last -mx-5 w-[calc(100%+2.5rem)] md:-mx-10 md:w-[calc(100%+5rem)] xl:order-none xl:mx-0 xl:ml-auto xl:w-auto">
+          <ul ref={list} className="jump-row relative flex gap-1.5 overflow-x-auto px-5 py-1 md:px-10 xl:px-0">
             {LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="focus-mark py-2 text-band-ink-2 hover:text-band-ink"
-              >
-                {link.label}
-              </a>
+              <li key={link.id} className="shrink-0">
+                <a
+                  href={`#${link.id}`}
+                  aria-current={current === link.id ? "true" : undefined}
+                  className="focus-mark flex min-h-10 items-center gap-1.5 rounded-full border border-band-rule px-3.5 text-band-ink-2 hover:border-brass hover:text-band-ink aria-[current]:border-transparent aria-[current]:bg-(image:--metal) aria-[current]:font-semibold aria-[current]:text-band xl:border-transparent xl:px-3"
+                >
+                  <link.icon className="size-4 xl:hidden" aria-hidden />
+                  {link.label}
+                </a>
+              </li>
             ))}
-          </nav>
-          <button
-            type="button"
-            className={iconButton}
-            onClick={toggle}
-            aria-label={dark ? "Use light theme" : "Use dark theme"}
-            data-testid="btn-theme-toggle"
-          >
-            {dark ? <Sun className="size-5" aria-hidden /> : <Moon className="size-5" aria-hidden />}
-          </button>
-          <button
-            ref={menuButton}
-            type="button"
-            className={`${iconButton} -mr-3 lg:hidden`}
-            onClick={() => setOpen(!open)}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
-            data-testid="btn-mobile-menu"
-          >
-            {open ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}
-          </button>
+          </ul>
+        </nav>
+        <div className="flex items-center gap-1">
+          <QuickView />
+          <ThemePicker className="focus-mark -mr-2 grid size-11 cursor-pointer place-items-center rounded-sm text-band-ink-2 hover:text-band-ink" />
         </div>
       </div>
-
-      <div className="metal-rule h-px opacity-60" />
-
-      <nav
-        id="mobile-menu"
-        aria-label="Main, small screens"
-        hidden={!open}
-        className="absolute inset-x-0 top-full bg-band lg:hidden"
-      >
-        <ul className="shell py-4">
-          {LINKS.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="focus-mark block py-3 font-display text-2xl font-medium"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <div className="absolute inset-x-0 bottom-0 h-[3px] bg-band-rule/60">
+        <div className="progress metal-rule h-full" />
+      </div>
     </header>
   );
 }

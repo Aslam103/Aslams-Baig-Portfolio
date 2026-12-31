@@ -19,7 +19,7 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "resume-intelligence",
     title: "Resume Intelligence System",
-    hook: "One résumé, two readers. Why do they write down different things?",
+    hook: "Turns résumés into structured data that a person reviews and approves.",
     problem:
       "Résumés arrive as PDFs, scans and photos. Reading them by hand is slow, and two people rarely record the same thing.",
     approach:
@@ -41,7 +41,7 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "support-chatbot",
     title: "Student support chatbot",
-    hook: "The same question, again. Who answers it after hours?",
+    hook: "Answers students’ common questions at any hour and passes the rest to a person.",
     problem: "Students ask the same questions again and again, and one person can only answer one of them at a time.",
     approach:
       "An n8n workflow receives each message, checks it against a knowledge base and answers. What it cannot settle goes to a person.",
@@ -59,7 +59,7 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "portfolio-cms",
     title: "This site and its content manager",
-    hook: "The site was right on launch day. Is it still right a year later?",
+    hook: "This website and its admin panel, with drafts kept apart from what is published.",
     problem: "A portfolio goes stale when every small change needs a developer.",
     approach:
       "An admin panel edits a draft, previews it and publishes it through an API. The content is stored in Supabase, with a local file as a fallback.",

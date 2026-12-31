@@ -63,10 +63,10 @@ export function Library() {
   };
 
   return (
-    <section id="documents" className="border-t border-rule bg-paper-2 py-16 lg:py-20" aria-labelledby="documents-title">
-      <div className="shell grid grid-cols-1 gap-8 lg:grid-cols-12">
+    <section id="documents" className="border-t border-rule bg-paper-2 py-12 lg:py-14" aria-labelledby="documents-title">
+      <div className="shell grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
         <h2 id="documents-title" className="section-title lg:col-span-5">
-          Take a copy
+          Documents
         </h2>
         <div className="lg:col-span-7">
           {documents.length > SEARCH_FROM && (

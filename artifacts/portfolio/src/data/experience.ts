@@ -1,5 +1,27 @@
+import {
+  BookOpen,
+  BrainCircuit,
+  Calculator,
+  ClipboardCheck,
+  Globe2,
+  GraduationCap,
+  Megaphone,
+  Microscope,
+  Monitor,
+  MonitorPlay,
+  Network,
+  School,
+  Users,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
+import type { FieldId } from "@/data/fields";
+
 export interface ExperienceItem {
   title: string;
+  icon: LucideIcon;
+  /** Sets the colour of the entry. */
+  field: FieldId;
   company: string;
   period: string;
   /** Length of the role as stated on the résumé; left out where it is not known. */
@@ -12,6 +34,8 @@ export interface ExperienceItem {
 export const experience: ExperienceItem[] = [
   {
     title: "Group coordination",
+    icon: Network,
+    field: "business",
     company: "Capital Group, Hyderabad",
     period: "Current",
     description:
@@ -19,6 +43,8 @@ export const experience: ExperienceItem[] = [
   },
   {
     title: "Technical training and learning systems",
+    icon: BrainCircuit,
+    field: "technology",
     company: "TWG International, Hyderabad",
     period: "From 2025",
     description:
@@ -32,6 +58,8 @@ export const experience: ExperienceItem[] = [
   },
   {
     title: "Office coordinator and administrator",
+    icon: ClipboardCheck,
+    field: "business",
     company: "Zakat Center India, Hyderabad",
     period: "2 years",
     years: 2,
@@ -50,6 +78,8 @@ export const experience: ExperienceItem[] = [
   },
   {
     title: "Computer instructor",
+    icon: MonitorPlay,
+    field: "technology",
     company: "Sunrise English Medium School",
     period: "2 years",
     years: 2,
@@ -57,6 +87,8 @@ export const experience: ExperienceItem[] = [
   },
   {
     title: "Teacher",
+    icon: BookOpen,
+    field: "people",
     company: "Crescent English Medium School",
     period: "3 years",
     years: 3,
@@ -64,6 +96,8 @@ export const experience: ExperienceItem[] = [
   },
   {
     title: "Teacher",
+    icon: Globe2,
+    field: "people",
     company: "Jamia Darul Huda English Medium School",
     period: "1 year",
     years: 1,
@@ -71,12 +105,16 @@ export const experience: ExperienceItem[] = [
   },
   {
     title: "Tutor",
+    icon: Users,
+    field: "people",
     company: "Photon Institute",
     period: "Various",
     description: "Social studies and computer science.",
   },
   {
     title: "Assistant manager and accountant",
+    icon: Calculator,
+    field: "business",
     company: "MMI Book Distribution, sub depot",
     period: "2 years",
     years: 2,
@@ -84,6 +122,8 @@ export const experience: ExperienceItem[] = [
   },
   {
     title: "Digital marketing",
+    icon: Megaphone,
+    field: "ideas",
     company: "Freelance",
     period: "2 years",
     years: 2,
@@ -96,6 +136,8 @@ export const experience: ExperienceItem[] = [
   },
   {
     title: "PC repair and networking",
+    icon: Wrench,
+    field: "technology",
     company: "Freelance",
     period: "10 years",
     years: 10,
@@ -104,6 +146,8 @@ export const experience: ExperienceItem[] = [
   },
   {
     title: "Lab assistant",
+    icon: Microscope,
+    field: "technology",
     company: "Elegant IT, Yavatmal",
     period: "2 years",
     years: 2,
@@ -112,8 +156,8 @@ export const experience: ExperienceItem[] = [
 ];
 
 export const qualifications = [
-  { name: "B.C.A.", detail: "Bachelor of Computer Applications, pursuing" },
-  { name: "MS-CIT", detail: "Maharashtra State Certificate in Information Technology, 84%" },
-  { name: "ADFA", detail: "Advanced Diploma in Financial Accounting and Auditing" },
-  { name: "H.S.C. and S.S.C.", detail: "Amravati Board, 2008 and 2006" },
+  { name: "B.C.A.", icon: GraduationCap, detail: "Bachelor of Computer Applications, pursuing" },
+  { name: "MS-CIT", icon: Monitor, detail: "Maharashtra State Certificate in Information Technology, 84%" },
+  { name: "ADFA", icon: Calculator, detail: "Advanced Diploma in Financial Accounting and Auditing" },
+  { name: "H.S.C. and S.S.C.", icon: School, detail: "Amravati Board, 2008 and 2006" },
 ];

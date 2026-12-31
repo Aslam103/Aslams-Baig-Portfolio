@@ -1,8 +1,11 @@
+import { BriefcaseBusiness, Cpu, GraduationCap, Lightbulb, type LucideIcon } from "lucide-react";
+
 export type FieldId = "business" | "technology" | "people" | "ideas";
 
 export interface Field {
   id: FieldId;
   word: string;
+  icon: LucideIcon;
   title: string;
   description: string;
 }
@@ -11,6 +14,7 @@ export const fields: Field[] = [
   {
     id: "business",
     word: "Business",
+    icon: BriefcaseBusiness,
     title: "Business and strategy",
     description:
       "Business coordination, operations, cross-functional projects, management systems and organisational problem-solving.",
@@ -18,6 +22,7 @@ export const fields: Field[] = [
   {
     id: "technology",
     word: "Technology",
+    icon: Cpu,
     title: "AI and technology",
     description:
       "Applied AI, automation, data analytics, software projects and the systems that hold them together.",
@@ -25,6 +30,7 @@ export const fields: Field[] = [
   {
     id: "people",
     word: "People",
+    icon: GraduationCap,
     title: "Education and people",
     description:
       "Teaching, mentoring, English coaching, overseas interview preparation, curriculum design and learner development.",
@@ -32,6 +38,7 @@ export const fields: Field[] = [
   {
     id: "ideas",
     word: "Ideas",
+    icon: Lightbulb,
     title: "Research and ideas",
     description:
       "History, philosophy, society and critical thinking, worked out in public on Apex Aslam and Pages of Impact.",

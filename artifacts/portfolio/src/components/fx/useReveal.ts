@@ -16,7 +16,7 @@ export function useReveal() {
           observer.unobserve(entry.target);
         }
       },
-      { rootMargin: "0px 0px -10% 0px" },
+      { rootMargin: "0px 0px -6% 0px" },
     );
     for (const element of elements) {
       element.setAttribute("data-waiting", "");

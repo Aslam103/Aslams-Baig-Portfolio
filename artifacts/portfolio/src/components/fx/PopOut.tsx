@@ -1,15 +1,21 @@
+import type { LucideIcon } from "lucide-react";
+import type { FieldId } from "@/data/fields";
+import { tone } from "@/data/tones";
 import { useLayoutEffect, useRef, type CSSProperties } from "react";
 
 export interface PopOutCard {
   title: string;
   detail: string;
+  icon: LucideIcon;
+  field: FieldId;
 }
 
-// Clear of the face at every size.
+// The corners around the round portrait, clear of the face.
 const PLACES = [
-  "-right-4 top-2 xl:-right-5 min-[90rem]:-right-16",
-  "-left-4 top-[42%] xl:-left-16",
-  "-right-4 bottom-28 xl:-right-5 min-[90rem]:-right-12",
+  "left-0 top-0 lg:-left-6",
+  "right-0 top-4 lg:-right-4",
+  "right-0 bottom-0 lg:-right-4",
+  "left-0 bottom-4 lg:-left-6",
 ];
 
 // Cards that burst out of the pointer and settle around the portrait. They
@@ -29,15 +35,20 @@ export function PopOut({ cards, from }: { cards: PopOutCard[]; from: { x: number
   }, [from]);
 
   return (
-    <div ref={root} aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 max-lg:hidden">
-      {cards.map((card, index) => (
+    <div ref={root} aria-hidden="true" className="pointer-events-none absolute inset-0 z-10">
+      {cards.map(({ title, detail, field, icon: Icon }, index) => (
         <div
-          key={card.title}
-          className={`pop-card absolute w-44 xl:w-48 min-[90rem]:w-60 px-4 min-[90rem]:px-5 py-4 ${PLACES[index]}`}
-          style={{ "--i": index } as CSSProperties}
+          key={title}
+          className={`pop-card absolute flex max-w-[10rem] items-center gap-2.5 p-2 pr-3 sm:max-w-[11rem] xl:max-w-[15rem] sm:gap-3 sm:p-3 sm:pr-4 ${PLACES[index]}`}
+          style={{ ...tone(field, "band"), "--i": index } as CSSProperties}
         >
-          <p className="font-display text-xl font-medium leading-snug">{card.title}</p>
-          <p className="mt-1 leading-snug text-band-ink-2">{card.detail}</p>
+          <span className="role-icon grid size-9 shrink-0 place-items-center rounded-full sm:size-11">
+            <Icon className="size-4 sm:size-5" strokeWidth={1.75} />
+          </span>
+          <p className="leading-tight">
+            <span className="block font-semibold">{title}</span>
+            <span className="mt-0.5 block text-sm leading-snug text-band-ink-2">{detail}</span>
+          </p>
         </div>
       ))}
     </div>

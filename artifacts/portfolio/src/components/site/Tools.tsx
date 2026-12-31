@@ -1,30 +1,34 @@
+import { ConnectField } from "@/components/fx/ConnectField";
 import { Next } from "@/components/site/Next";
+import { toneAt } from "@/data/tones";
 import { resumeData } from "@/data/resume";
 
 export function Tools() {
   return (
     <section
       id="tools"
-      className="section relative isolate overflow-clip bg-band text-band-ink [--focus:var(--band-ink)]"
+      className="band-open section relative isolate overflow-clip bg-band text-band-ink [--focus:var(--band-ink)]"
       aria-labelledby="tools-title"
     >
       <div className="hero-ground absolute inset-0 -z-10" />
+      <ConnectField className="-z-10" />
       <div className="shell">
-        <h2 id="tools-title" data-reveal className="section-title max-w-[20ch]">
-          What is on the desk while I work.
+        <h2 id="tools-title" data-reveal className="section-title">
+          Skills and tools
         </h2>
-        <dl className="mt-12 lg:mt-16">
-          {resumeData.technicalSkills.map((group) => (
+        <dl className="mt-8">
+          {resumeData.technicalSkills.map((group, index) => (
             <div
               key={group.group}
               data-reveal
-              className="grid gap-x-8 gap-y-3 border-t border-band-rule py-7 lg:grid-cols-12"
+              style={toneAt(index, "band")}
+              className="grid gap-x-8 gap-y-1.5 border-t border-band-rule py-4 lg:grid-cols-12"
             >
-              <dt className="text-brass lg:col-span-3 lg:pt-2">{group.group}</dt>
+              <dt className="font-semibold text-(--tone) lg:col-span-3 lg:pt-1">{group.group}</dt>
               <dd className="lg:col-span-9">
-                <ul className="flex flex-wrap gap-x-7 gap-y-1.5 font-display text-[clamp(1.375rem,2.3vw,2rem)] font-medium leading-snug">
+                <ul className="flex flex-wrap gap-x-5 gap-y-1 font-display text-[clamp(1.125rem,1.7vw,1.5rem)] font-medium leading-snug">
                   {group.items.map((item) => (
-                    <li key={item} className="hover:text-brass">
+                    <li key={item} className="hover:text-(--tone)">
                       {item}
                     </li>
                   ))}
@@ -33,8 +37,8 @@ export function Tools() {
             </div>
           ))}
         </dl>
-        <Next href="#teaching">And the people who have to use the tools?</Next>
       </div>
+      <Next href="#teaching">Teaching</Next>
     </section>
   );
 }

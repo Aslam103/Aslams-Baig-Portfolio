@@ -19,18 +19,18 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="section relative isolate overflow-clip bg-band text-band-ink [--focus:var(--band-ink)]"
+      className="band-open section relative isolate overflow-clip bg-band text-band-ink [--focus:var(--band-ink)]"
       aria-labelledby="contact-title"
     >
       <div className="hero-ground absolute inset-0 -z-10" />
       <ConnectField labels={false} className="-z-10" />
-      <div className="shell grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-8">
+      <div className="shell grid min-h-[60svh] content-center grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-8">
           <h2 id="contact-title" data-reveal className="section-title max-w-[16ch]">
-            What keeps getting lost between your teams?
+            Let us talk
           </h2>
           <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-band-ink-2">
-            Tell me about it. I am open to mentoring, consulting and collaboration, and email works best.
+            I am open to mentoring, consulting and collaboration, and email works best.
           </p>
           <div className="mt-10 flex min-h-12 flex-wrap items-center gap-x-6 gap-y-4">
             {revealed ? (
@@ -104,19 +104,6 @@ export function Footer() {
         by Ralf Roletschek (
         <a className="link" href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">
           CC BY 3.0
-        </a>
-        ),{" "}
-        <a
-          className="link"
-          href="https://commons.wikimedia.org/wiki/File:Writing_in_a_notebook_with_a_feather_pen_while_enjoying_coffee_at_a_desk_surrounded_by_flowers.jpg"
-          target="_blank"
-          rel="noreferrer"
-        >
-          writing hands
-        </a>{" "}
-        by Shixart1985 (
-        <a className="link" href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">
-          CC BY 2.0
         </a>
         ).
       </p>

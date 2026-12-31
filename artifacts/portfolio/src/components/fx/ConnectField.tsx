@@ -26,16 +26,21 @@ interface Node {
   vx: number;
   vy: number;
   size: number;
+  field: FieldId;
   label?: (typeof LABELS)[number];
 }
+
+const FIELDS: FieldId[] = ["technology", "ideas", "business", "people"];
 
 interface Props {
   active?: FieldId | null;
   labels?: boolean;
+  /** "light" is for the page ground, "dark" for the dark bands. */
+  tone?: "dark" | "light";
   className?: string;
 }
 
-export function ConnectField({ active = null, labels = true, className = "" }: Props) {
+export function ConnectField({ active = null, labels = true, tone = "dark", className = "" }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const activeRef = useRef(active);
   activeRef.current = active;
@@ -47,6 +52,17 @@ export function ConnectField({ active = null, labels = true, className = "" }: P
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const pointer = { x: -9999, y: -9999 };
+    const strength = tone === "dark" ? 1 : 0.7;
+    const colours = {} as Record<FieldId, string>;
+    let word = "";
+    const readColours = () => {
+      const style = getComputedStyle(document.documentElement);
+      for (const field of FIELDS) {
+        colours[field] = style.getPropertyValue(`--${tone === "dark" ? "lit" : "tone"}-${field}`);
+      }
+      word = style.getPropertyValue(tone === "dark" ? "--band-ink" : "--ink");
+    };
+    readColours();
     let nodes: Node[] = [];
     let width = 0;
     let height = 0;
@@ -62,16 +78,20 @@ export function ConnectField({ active = null, labels = true, className = "" }: P
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const count = Math.round(Math.min(64, Math.max(22, (width * height) / 19000)));
-      const named = labels ? Math.min(LABELS.length, width < 700 ? 6 : LABELS.length) : 0;
+      const count = Math.round(Math.min(80, Math.max(34, (width * height) / 14000)));
+      const named = labels ? Math.min(LABELS.length, width < 700 ? 9 : LABELS.length) : 0;
       nodes = Array.from({ length: count }, (_, index) => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.28,
-        vy: (Math.random() - 0.5) * 0.28,
-        size: 1 + Math.random() * 1.6,
-        label: index < named ? LABELS[Math.floor((index * LABELS.length) / named)] : undefined,
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: (Math.random() - 0.5) * 0.55,
+        size: 1.4 + Math.random() * 2.2,
+        field: FIELDS[index % FIELDS.length]!,
       }));
+      nodes.slice(0, named).forEach((node, index) => {
+        node.label = LABELS[Math.floor((index * LABELS.length) / named)]!;
+        node.field = node.label.field;
+      });
     };
 
     const draw = () => {
@@ -85,7 +105,8 @@ export function ConnectField({ active = null, labels = true, className = "" }: P
           const b = nodes[j]!;
           const distance = Math.hypot(a.x - b.x, a.y - b.y);
           if (distance > reach) continue;
-          context.strokeStyle = `rgba(150, 196, 172, ${0.24 * (1 - distance / reach)})`;
+          context.strokeStyle = colours[a.field];
+          context.globalAlpha = 0.5 * strength * (1 - distance / reach);
           context.beginPath();
           context.moveTo(a.x, a.y);
           context.lineTo(b.x, b.y);
@@ -93,7 +114,8 @@ export function ConnectField({ active = null, labels = true, className = "" }: P
         }
         const toPointer = Math.hypot(a.x - pointer.x, a.y - pointer.y);
         if (toPointer < 190) {
-          context.strokeStyle = `rgba(226, 196, 132, ${0.6 * (1 - toPointer / 190)})`;
+          context.strokeStyle = colours[a.field];
+          context.globalAlpha = 0.7 * (1 - toPointer / 190);
           context.beginPath();
           context.moveTo(a.x, a.y);
           context.lineTo(pointer.x, pointer.y);
@@ -104,18 +126,20 @@ export function ConnectField({ active = null, labels = true, className = "" }: P
       for (const node of nodes) {
         const chosen = node.label && node.label.field === activeRef.current;
         // Quieter behind the headline, so the text stays easy to read.
-        const quiet = wide && node.x < width * 0.5 ? 0.4 : 1;
-        context.fillStyle = chosen ? "rgba(240, 214, 152, 1)" : `rgba(214, 190, 138, ${0.75 * quiet})`;
+        const quiet = wide && node.x < width * 0.5 ? 0.6 : 1;
+        context.fillStyle = colours[node.field];
+        context.globalAlpha = chosen ? 1 : 0.95 * strength * quiet;
         context.beginPath();
         context.arc(node.x, node.y, chosen ? 3.5 : node.size, 0, Math.PI * 2);
         context.fill();
         if (!node.label) continue;
-        // On wide screens the headline sits here: keep the dot, drop the word.
+        // The headline sits here: keep the dot, drop the word.
+        if (width < 1024 && (node.y < height * 0.52 || node.y > height * 0.9)) continue;
+        if (wide && node.x > width * 0.6 && node.y > height * 0.76 && node.y < height * 0.9) continue;
         if (wide && node.x < width * 0.6 && node.y > height * 0.24 && node.y < height * 0.84) continue;
         context.font = `600 ${chosen ? 17 : 14}px "Hanken Grotesk", sans-serif`;
-        context.fillStyle = chosen
-          ? "rgba(250, 236, 204, 1)"
-          : `rgba(236, 230, 214, ${(width < 700 ? 0.3 : 0.5) * quiet})`;
+        context.fillStyle = chosen ? colours[node.field] : word;
+        context.globalAlpha = chosen ? 1 : 0.6 * strength * quiet;
         context.fillText(node.label.text, node.x + 9, node.y + 5);
       }
     };
@@ -153,6 +177,11 @@ export function ConnectField({ active = null, labels = true, className = "" }: P
       visible = Boolean(entry?.isIntersecting);
       update();
     });
+    const themed = new MutationObserver(() => {
+      readColours();
+      if (still) draw();
+    });
+    themed.observe(document.documentElement, { attributeFilter: ["data-theme", "data-palette"] });
     resize.observe(canvas);
     seen.observe(canvas);
     document.addEventListener("visibilitychange", update);
@@ -161,11 +190,12 @@ export function ConnectField({ active = null, labels = true, className = "" }: P
     return () => {
       cancelAnimationFrame(frame);
       resize.disconnect();
+      themed.disconnect();
       seen.disconnect();
       document.removeEventListener("visibilitychange", update);
       window.removeEventListener("pointermove", onPointer);
     };
-  }, [labels]);
+  }, [labels, tone]);
 
   return <canvas ref={canvasRef} aria-hidden="true" className={`pointer-events-none absolute inset-0 size-full ${className}`} />;
 }

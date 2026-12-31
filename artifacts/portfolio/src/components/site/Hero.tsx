@@ -1,4 +1,5 @@
-import { useRef, useState, type CSSProperties, type SyntheticEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type SyntheticEvent } from "react";
+import { Briefcase, Languages, Network, Plus, Workflow } from "lucide-react";
 import { ConnectField } from "@/components/fx/ConnectField";
 import { Modal } from "@/components/fx/Modal";
 import { Name3D } from "@/components/fx/Name3D";
@@ -6,25 +7,53 @@ import { PopOut, type PopOutCard } from "@/components/fx/PopOut";
 import { useTilt } from "@/components/fx/useTilt";
 import { fields, work, type Field, type FieldId } from "@/data/fields";
 import { personalInfo } from "@/data/personalInfo";
+import { tone } from "@/data/tones";
 import portraitLarge from "@/assets/portrait-900.webp";
 import portraitSmall from "@/assets/portrait-560.webp";
 
 const ABOUT_ME: PopOutCard[] = [
-  { title: "I coordinate", detail: "Across approximately 15 companies in the Capital Group" },
-  { title: "I teach", detail: "English, interviews, technology and accounting" },
-  { title: "I speak", detail: personalInfo.languages.join(", ") },
+  { title: "About 15 companies", detail: "Coordination", icon: Network, field: "business" },
+  { title: "n8n and Docker", detail: "Automation", icon: Workflow, field: "technology" },
+  { title: `${personalInfo.languages.length} languages`, detail: "Spoken and read", icon: Languages, field: "ideas" },
+  { title: personalInfo.experience, detail: "Experience", icon: Briefcase, field: "people" },
 ];
 
 const workIn = (field: FieldId) => work.filter((item) => item.fields.includes(field));
 
-export function Hero({ onSelect }: { onSelect: (field: FieldId) => void }) {
-  const [active, setActive] = useState<FieldId | "me" | null>(null);
+export function Hero() {
+  const [active, setActive] = useState<FieldId | null>(null);
   const [from, setFrom] = useState({ x: 0, y: 0 });
   const [open, setOpen] = useState<Field | null>(null);
   const section = useRef<HTMLElement>(null);
+  const portrait = useRef<HTMLElement>(null);
+  const [arrived, setArrived] = useState(false);
   useTilt(section);
 
-  const show = (id: FieldId | "me") => (event: SyntheticEvent<HTMLElement>) => {
+  // The cards come out of the portrait as soon as it is on screen.
+  useEffect(() => {
+    const element = portrait.current;
+    if (!element) return;
+    let timer = 0;
+    const seen = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        seen.disconnect();
+        timer = window.setTimeout(() => {
+          const box = element.getBoundingClientRect();
+          setFrom({ x: box.left + box.width / 2, y: box.top + box.height / 2 });
+          setArrived(true);
+        }, 1100);
+      },
+      { threshold: 0.45 },
+    );
+    seen.observe(element);
+    return () => {
+      seen.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, []);
+
+  const show = (id: FieldId) => (event: SyntheticEvent<HTMLElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
     const pointer = event.nativeEvent instanceof PointerEvent ? event.nativeEvent : null;
     setFrom({
@@ -35,19 +64,24 @@ export function Hero({ onSelect }: { onSelect: (field: FieldId) => void }) {
   };
   const hide = () => setActive(null);
 
-  const cards = active === "me" ? ABOUT_ME : active ? workIn(active).slice(0, 3) : [];
+  const activeField = fields.find((field) => field.id === active);
+  const cards = activeField
+    ? workIn(activeField.id)
+        .slice(0, 4)
+        .map((item) => ({ ...item, detail: item.status, icon: activeField.icon, field: activeField.id }))
+    : ABOUT_ME;
 
   return (
     <section
       ref={section}
       id="top"
-      className="relative isolate overflow-clip bg-band pt-[4.5rem] text-band-ink [--focus:var(--band-ink)]"
+      className="relative isolate overflow-clip bg-band pt-(--header) text-band-ink [--focus:var(--band-ink)]"
     >
       <div className="hero-ground absolute inset-0 -z-10" />
-      <ConnectField active={active === "me" ? null : active} className="-z-10" />
+      <ConnectField active={active} className="-z-10" />
 
-      <div className="hero-leave shell grid grid-cols-1 items-center gap-10 py-10 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-12 lg:py-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] xl:gap-24">
-        <div className="flex flex-col gap-7">
+      <div className="hero-leave shell grid grid-cols-1 items-center gap-8 py-8 lg:min-h-[calc(100svh-var(--header))] lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:gap-14 lg:py-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] xl:gap-20">
+        <div className="flex flex-col gap-5 lg:gap-7">
           <h1 className="font-display font-medium tracking-[-0.03em]">
             <span className="sr-only">
               {personalInfo.name}: {personalInfo.fields}
@@ -70,10 +104,11 @@ export function Hero({ onSelect }: { onSelect: (field: FieldId) => void }) {
                 onBlur={hide}
                 aria-haspopup="dialog"
                 aria-label={`${field.word}: what I do in this field`}
-                className="hero-word focus-mark cursor-pointer hover:text-brass"
-                style={{ "--i": index } as CSSProperties}
+                className="hero-word focus-mark cursor-pointer text-(--tone) hover:brightness-125"
+                style={{ ...tone(field.id, "band"), "--i": index } as CSSProperties}
               >
                 {field.word}.
+                <Plus className="mb-[0.5em] ml-[0.08em] inline size-[0.34em] text-band-ink-2" strokeWidth={3} aria-hidden />
               </button>
             ))}
           </div>
@@ -88,30 +123,27 @@ export function Hero({ onSelect }: { onSelect: (field: FieldId) => void }) {
           </div>
         </div>
 
-        <figure
-          className="relative mx-auto w-full max-w-[28rem] pb-8"
-          onPointerEnter={show("me")}
-          onPointerLeave={hide}
-        >
-          <div className="tilt">
-            <div className="metal-frame">
-              <img
-                src={portraitLarge}
-                srcSet={`${portraitSmall} 560w, ${portraitLarge} 900w`}
-                sizes="(min-width: 64rem) 28rem, 100vw"
-                width={900}
-                height={1086}
-                fetchPriority="high"
-                alt="Mirza Aslam Baig at a desk with a laptop"
-                className="aspect-[5/6] w-full bg-band rounded-[calc(0.5rem-2px)] object-cover lg:max-h-[calc(100svh-11rem)]"
-              />
-            </div>
+        <figure ref={portrait} className="portrait-in relative mx-auto w-full max-w-[25rem] lg:max-w-[30rem]">
+          <div className="tilt relative aspect-square p-[9%]">
+            <span aria-hidden className="orbit-glow" />
+            <span aria-hidden className="orbit orbit-dash" />
+            <span aria-hidden className="orbit orbit-metal" />
+            <img
+              src={portraitLarge}
+              srcSet={`${portraitSmall} 560w, ${portraitLarge} 900w`}
+              sizes="(min-width: 64rem) 28rem, 100vw"
+              width={900}
+              height={1086}
+              fetchPriority="high"
+              alt="Mirza Aslam Baig at a desk with a laptop"
+              className="relative size-full rounded-full bg-band object-cover object-[50%_18%]"
+            />
+            {(active || arrived) && <PopOut key={active ?? "me"} cards={cards} from={from} />}
           </div>
-          <figcaption className="glass absolute inset-x-5 bottom-0 rounded-md border border-band-rule px-5 py-4 md:inset-x-8">
+          <figcaption className="relative mt-5 text-center">
             <span className="block font-semibold">Coordination across the Capital Group</span>
             <span className="text-band-ink-2">{personalInfo.location}</span>
           </figcaption>
-          {active && <PopOut key={active} cards={cards} from={from} />}
         </figure>
       </div>
 
@@ -130,23 +162,15 @@ export function Hero({ onSelect }: { onSelect: (field: FieldId) => void }) {
                   style={{ "--i": index } as CSSProperties}
                 >
                   <span>
-                    <span className="block font-semibold">{item.title}</span>
-                    <span className="text-band-ink-2">{item.detail}</span>
+                    <a href={item.href} onClick={() => setOpen(null)} className="link font-semibold">
+                      {item.title}
+                    </a>
+                    <span className="block text-band-ink-2">{item.detail}</span>
                   </span>
                   <span className="text-brass">{item.status}</span>
                 </li>
               ))}
             </ul>
-            <a
-              href="#fields"
-              className="btn btn-brass mt-7"
-              onClick={() => {
-                onSelect(open.id);
-                setOpen(null);
-              }}
-            >
-              See how it connects
-            </a>
           </>
         )}
       </Modal>

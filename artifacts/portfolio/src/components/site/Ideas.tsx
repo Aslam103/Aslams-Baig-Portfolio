@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Play } from "lucide-react";
+import { ConnectField } from "@/components/fx/ConnectField";
 import { Backdrop } from "@/components/fx/Backdrop";
 import { Modal } from "@/components/fx/Modal";
 import { channels } from "@/data/channels";
@@ -12,18 +13,19 @@ export function Ideas() {
   return (
     <section
       id="ideas"
-      className="section relative isolate overflow-clip bg-band text-band-ink [--focus:var(--band-ink)]"
+      className="band-open section relative isolate overflow-clip bg-band text-band-ink [--focus:var(--band-ink)]"
       aria-labelledby="ideas-title"
     >
       <Backdrop image={libraryArches} className="-z-10 opacity-25" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-band/40 via-band/60 to-band" />
+      <ConnectField labels={false} className="-z-10" />
       <div className="shell">
-        <h2 id="ideas-title" data-reveal className="section-title max-w-[20ch]">
-          A question, a real source, and the other side.
+        <h2 id="ideas-title" data-reveal className="section-title">
+          My YouTube channels
         </h2>
-        <div className="mt-14 grid gap-14 md:grid-cols-2 md:gap-8">
-          {channels.map((channel, index) => (
-            <article key={channel.name} data-reveal className={index === 1 ? "md:mt-24" : ""}>
+        <div className="mt-8 grid gap-10 md:grid-cols-2 md:gap-8">
+          {channels.map((channel) => (
+            <article key={channel.name} data-reveal>
               <button
                 type="button"
                 onClick={() => setPlaying(channel)}
@@ -47,12 +49,12 @@ export function Ideas() {
                   {channel.video.title}
                 </span>
               </button>
-              <h3 className="mt-8 font-display text-[clamp(1.75rem,3.2vw,2.75rem)] font-medium leading-tight tracking-[-0.02em]">
+              <h3 className="mt-4 font-display text-[clamp(1.5rem,2.6vw,2.25rem)] font-medium leading-tight tracking-[-0.02em]">
                 {channel.name}
               </h3>
-              <p className="mt-2 text-xl">{channel.tagline}</p>
-              <p className="mt-4 max-w-[46ch] leading-relaxed text-band-ink-2">{channel.description}</p>
-              <p className="mt-5">
+              <p className="mt-1 text-lg">{channel.tagline}</p>
+              <p className="mt-2 max-w-[46ch] leading-relaxed text-band-ink-2">{channel.description}</p>
+              <p className="mt-3">
                 <a className="link font-semibold" href={channel.url} target="_blank" rel="noreferrer">
                   Open the {channel.name} channel
                 </a>
@@ -60,8 +62,8 @@ export function Ideas() {
             </article>
           ))}
         </div>
-        <Next href="#experience">How does a computer teacher end up coordinating a group?</Next>
       </div>
+      <Next href="#documents">Résumé</Next>
       <Modal open={playing !== null} onClose={() => setPlaying(null)} label={playing?.video.title ?? "Video"} wide>
         {playing && (
           <>
