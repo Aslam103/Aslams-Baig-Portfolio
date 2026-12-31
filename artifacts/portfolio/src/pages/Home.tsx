@@ -11,6 +11,7 @@ import { Experience } from "@/components/site/Experience";
 import { Library } from "@/components/site/Library";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Assistant } from "@/components/site/Assistant";
+import { CornerChannels } from "@/components/site/ChannelCoins";
 import { Contact, Footer } from "@/components/site/Contact";
 
 export default function Home() {
@@ -32,6 +33,7 @@ export default function Home() {
         <Testimonials />
         <Contact />
       </main>
+      <CornerChannels />
       <Assistant />
       <Footer />
     </>
