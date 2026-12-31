@@ -482,31 +482,36 @@
   }
 
   /* The rings around the round portrait. */
-  /* Three screens fanned out in depth; the one pointed at comes forward. */
+  /* Company pages in a ring of screens: the front one faces the visitor, the
+     others turn away at their own angles. */
   .screens {
-    display: grid;
-    perspective: 1400px;
-    padding-block: 14% 12%;
+    position: relative;
+    height: clamp(15rem, 44vw, 31rem);
+    perspective: 1300px;
+    transform-style: preserve-3d;
+    touch-action: pan-y;
   }
   .screens li {
-    grid-area: 1 / 1;
-    width: 72%;
-    transform: rotateY(calc(var(--px, 0) * 7deg - 9deg)) rotateX(calc(var(--py, 0) * -5deg));
-    transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(74vw, 40rem);
+    --side: clamp(-1, var(--at), 1);
+    --far: max(var(--at), -1 * var(--at));
+    z-index: calc(10 - var(--far));
+    transform: translate(-50%, -50%) translateX(calc(var(--side) * 30% + var(--at) * 22%))
+      translateZ(calc(var(--far) * -9rem)) rotateY(calc(var(--side) * -34deg))
+      rotateZ(calc(var(--side) * 2deg));
+    transition:
+      transform 800ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 500ms;
   }
-  .screens li:nth-child(1) {
-    translate: 0 -16%;
+  .screens li[data-front="true"] > button {
+    transform: rotateY(calc(var(--px, 0) * 8deg)) rotateX(calc(var(--py, 0) * -6deg));
   }
-  .screens li:nth-child(2) {
-    margin-left: 14%;
-  }
-  .screens li:nth-child(3) {
-    margin-left: 28%;
-    translate: 0 16%;
-  }
-  .screens li:is(:hover, :focus-within) {
-    z-index: 1;
-    transform: translateZ(5rem);
+  .screens li[data-gone="true"] {
+    opacity: 0;
+    visibility: hidden;
   }
   .coin {
     display: block;
