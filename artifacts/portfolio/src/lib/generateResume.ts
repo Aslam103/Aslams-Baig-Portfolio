@@ -70,12 +70,9 @@ export function generateResumePdf(): jsPDF {
 
   setFont(9.5);
   doc.setTextColor(80, 80, 80);
-  const contactLine1 = `${resumeData.contact.location}  |  ${resumeData.contact.phone}  |  ${resumeData.contact.email}`;
+  const contactLine1 = `${resumeData.contact.location}  |  ${resumeData.contact.email}  |  ${resumeData.contact.github}`;
   doc.text(contactLine1, MARGIN_X, y);
   y += 4.2;
-  const contactLine2 = `${resumeData.contact.github}  |  ${resumeData.contact.company}`;
-  doc.text(contactLine2, MARGIN_X, y);
-  y += 4;
 
   doc.setDrawColor(120, 120, 120);
   doc.setLineWidth(0.4);
@@ -188,10 +185,6 @@ export function generateResumePdf(): jsPDF {
     doc.text(detail, MARGIN_X, y);
     y += 4.6;
   }
-
-  // ---------- CERTIFICATIONS ----------
-  sectionHeading("Certifications");
-  for (const c of resumeData.certifications) bullet(c);
 
   // ---------- LANGUAGES ----------
   sectionHeading("Languages");

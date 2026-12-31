@@ -1,35 +1,63 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mirza Aslam Baig: Business. Technology. People. Ideas.</title>
     <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1"
+      name="description"
+      content="Mirza Aslam Baig connects business thinking, technology, education and people to build practical systems. Based in Hyderabad, India."
     />
-
-    <!-- Website Title -->
-    <title>Mirza Aslam Baig — AI Portfolio</title>
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
-
-    <!-- Optional (recommended) -->
-    <link rel="shortcut icon" href="/favicon.ico" />
-
-    <!-- Google Fonts -->
+    <meta name="theme-color" content="#0b0f1f" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Mirza Aslam Baig: Business. Technology. People. Ideas." />
+    <meta
+      property="og:description"
+      content="Coordination across companies, software and automation projects, teaching, and two YouTube channels."
+    />
+    <meta property="og:url" content="https://aslams-baig-portfolio-api-server.vercel.app/" />
+    <meta
+      property="og:image"
+      content="https://aslams-baig-portfolio-api-server.vercel.app/opengraph.jpg"
+    />
+    <link rel="canonical" href="https://aslams-baig-portfolio-api-server.vercel.app/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mirza Aslam Baig",
+        "url": "https://aslams-baig-portfolio-api-server.vercel.app/",
+        "address": { "@type": "PostalAddress", "addressLocality": "Hyderabad", "addressCountry": "IN" },
+        "knowsLanguage": ["en", "hi", "ur", "mr"],
+        "sameAs": [
+          "https://github.com/Aslam103",
+          "https://youtube.com/@apex_aslam",
+          "https://youtube.com/@pagesofimpact"
+        ]
+      }
+    </script>
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Piazzolla:opsz,wght@8..30,500;8..30,700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      // Set the saved theme before first paint so the page does not flash.
+      try {
+        if (localStorage.getItem("mab.theme") === "light") {
+          delete document.documentElement.dataset.theme;
+        }
+        const palette = localStorage.getItem("mab.palette");
+        if (palette) document.documentElement.dataset.palette = palette;
+      } catch {}
+    </script>
   </head>
-
   <body>
     <div id="root"></div>
-
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

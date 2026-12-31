@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 export interface ChatMessage {
   role: "user" | "assistant";
   content: string;
@@ -37,39 +35,50 @@ export async function sendMessageToAI(message: string, history: ChatMessage[]): 
   return getLocalResponse(message);
 }
 
-function getLocalResponse(message: string): string {
-  const lowerMsg = message.toLowerCase();
-  
-  if (lowerMsg.includes("twg") || lowerMsg.includes("technoworld")) {
-    return "I am currently leading Technical Training & Learning Systems at TWG International (Technoworld Group) in Abids, Hyderabad. You can visit them at technoworldgroup.com.";
-  }
-  if (lowerMsg.includes("course") || lowerMsg.includes("offer") || lowerMsg.includes("teach") || lowerMsg.includes("specialization") || lowerMsg.includes("modular")) {
-    return "I offer categorized courses:\n- Core: ICFAI, FAME, Data Analytics, Full Stack Java/MERN.\n- Specializations: Digital Marketing, Graphic Designing, Advanced Finance.\n- Modular: Power BI, Frontend Development, VIBE.\nAll are outcome-driven and highly practical.";
-  }
-  if (lowerMsg.includes("learning path") || lowerMsg.includes("progression") || lowerMsg.includes("start")) {
-    return "The learning path is structured by progression:\n1. Beginner: ICFAI\n2. Intermediate: FAME\n3. Advanced: Data Analytics\n4. Expert: Full Stack / AI Systems.\nStart where you are, climb where you want.";
-  }
-  if (lowerMsg.includes("achievement") || lowerMsg.includes("success") || lowerMsg.includes("projects") || lowerMsg.includes("resume parser") || lowerMsg.includes("chatbot")) {
-    return "Key projects include: AI Resume Parser System, AI Chatbot System (n8n/Docker), Course Ecosystem Builder, Data Analytics Training System, and Full Stack Learning System. My goal is to build automated, scalable education tools.";
-  }
-  if (lowerMsg.includes("innovation") || lowerMsg.includes("system") || lowerMsg.includes("docker") || lowerMsg.includes("n8n")) {
-    return "My AI Systems & Innovations focus on Chatbot Architecture, n8n Workflows for course ops, Docker Setups for self-hosting, Automation Logic for accounting, and modular Learning Systems.";
-  }
-  if (lowerMsg.includes("approach") || lowerMsg.includes("philosophy") || lowerMsg.includes("vision")) {
-    return "My teaching approach is highly practical. I architect learning experiences that combine AI tooling, data analytics, and structured automation—translating complex technical concepts into outcomes students actually use.";
-  }
-  if (lowerMsg.includes("working on") || lowerMsg.includes("ongoing") || lowerMsg.includes("building")) {
-    return "Right now I am focused on AI learning systems design, n8n automation pipelines for cohort management, and shaping full stack training at TWG International.";
-  }
-  if (lowerMsg.includes("social") || lowerMsg.includes("youtube") || lowerMsg.includes("instagram") || lowerMsg.includes("github") || lowerMsg.includes("facebook") || lowerMsg.includes("channel")) {
-    return "You can find me on GitHub (@Aslam103), YouTube (Apex Aslam and Pages of Impact), Instagram (@pages_of_impact), and Facebook community channels. Check the Connect & Content Ecosystem section for direct links.";
-  }
-  if (lowerMsg.includes("sport") || lowerMsg.includes("football") || lowerMsg.includes("karate") || lowerMsg.includes("taekwondo")) {
-    return "I'm a football enthusiast, have competed in Taekwondo at the college level, and have experience in Karate. Sports have taught me discipline and resilience.";
-  }
-  if (lowerMsg.includes("contact") || lowerMsg.includes("email") || lowerMsg.includes("phone") || lowerMsg.includes("number") || lowerMsg.includes("connect")) {
-    return "For privacy, please use the Connect button on the Contact section to reveal Mirza's contact details.";
-  }
+// Used when no webhook is configured. Every answer repeats something the page
+// itself says, so keep the two in step.
+const LOCAL_ANSWERS: { words: string[]; reply: string }[] = [
+  {
+    words: ["contact", "email", "phone", "number", "whatsapp", "touch", "connect", "hire"],
+    reply:
+      "Use “Show email address” in the contact section at the end of this page. You can also reach me on Instagram at @pages_of_impact.",
+  },
+  {
+    words: ["capital", "group", "current", "role", "company", "companies", "business"],
+    reply:
+      "I coordinate across approximately 15 companies in the Capital Group, working with different teams and leadership. My role is coordination; decisions rest with the group’s leadership.",
+  },
+  {
+    words: ["twg", "technoworld"],
+    reply:
+      "From 2025 I worked on technical training programmes and course design at TWG International in Hyderabad.",
+  },
+  {
+    words: ["project", "check", "code", "resume parser", "résumé", "github", "chatbot", "n8n", "docker", "automation"],
+    reply:
+      "Two projects have public code on GitHub (@Aslam103): the Resume Intelligence System and this website with its content manager. The student support chatbot, built with n8n and Docker, has no public demo yet.",
+  },
+  {
+    words: ["teach", "course", "learn", "english", "interview", "ielts", "student", "philosophy"],
+    reply:
+      "I teach English, prepare learners for overseas interviews, and have designed courses in computer basics, accounting, data analytics and more. I start with why something works, then move to practice. The teaching section lists the course programmes.",
+  },
+  {
+    words: ["youtube", "channel", "apex", "pages", "video", "history", "book", "idea"],
+    reply:
+      "Apex Aslam looks at technology, money and systems. Pages of Impact looks at society, history and books. Both are on YouTube and linked in the ideas section.",
+  },
+  {
+    words: ["sport", "football", "karate", "taekwondo"],
+    reply: "I enjoy football, played Taekwondo at college and have some experience of Karate.",
+  },
+];
 
-  return "That's an interesting question! I am an AI Educator, Course Designer, and System Builder. I specialize in technical training, AI automations, and practical learning. Could you ask me about TWG International, my courses, my learning path, or how to connect?";
+function getLocalResponse(message: string): string {
+  const text = message.toLowerCase();
+  const match = LOCAL_ANSWERS.find(({ words }) => words.some((word) => text.includes(word)));
+  return (
+    match?.reply ??
+    "I do not have an answer for that here. Try asking about my current role, projects, teaching, channels or how to get in touch."
+  );
 }

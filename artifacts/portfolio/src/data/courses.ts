@@ -7,40 +7,32 @@ export interface Course {
   duration: string;
   level: "Beginner" | "Intermediate" | "Advanced";
   keyTopics: string[];
-  outcome: string;
-  iconHint: string;
 }
 
 export const courses: Course[] = [
   {
     id: "icfai",
-    name: "ICFAI — Computer Foundation with AI",
+    name: "Computer Foundation with AI (ICFAI)",
     category: "core",
     duration: "12 weeks",
     level: "Beginner",
-    keyTopics: ["Computer fundamentals", "Office productivity", "Intro to AI tools", "Digital workflows", "Practical labs"],
-    outcome: "Master computer basics and AI-driven workflows.",
-    iconHint: "monitor"
+    keyTopics: ["Computer fundamentals", "Office productivity", "Intro to AI tools", "Digital workflows", "Practical labs"]
   },
   {
     id: "fame",
-    name: "FAME — Financial Analysis & Management Expert",
+    name: "Financial Analysis and Management (FAME)",
     category: "core",
     duration: "16 weeks",
     level: "Intermediate",
-    keyTopics: ["Financial statements", "Ratio analysis", "Tally + FOCUS 9", "Reconciliation", "Business reporting"],
-    outcome: "Manage full-cycle accounting and analytical reporting.",
-    iconHint: "calculator"
+    keyTopics: ["Financial statements", "Ratio analysis", "Tally + FOCUS 9", "Reconciliation", "Business reporting"]
   },
   {
     id: "data-analytics",
-    name: "Data Analytics Program",
+    name: "Data Analytics",
     category: "core",
     duration: "14 weeks",
     level: "Intermediate",
-    keyTopics: ["Excel for analytics", "SQL basics", "Power BI dashboards", "Storytelling with data", "Cohort project"],
-    outcome: "Create actionable data dashboards from raw datasets.",
-    iconHint: "database"
+    keyTopics: ["Excel for analytics", "SQL basics", "Power BI dashboards", "Storytelling with data", "Cohort project"]
   },
   {
     id: "full-stack",
@@ -48,9 +40,7 @@ export const courses: Course[] = [
     category: "core",
     duration: "20 weeks",
     level: "Advanced",
-    keyTopics: ["Java + OOP", "Spring fundamentals", "React + Node", "REST APIs", "Deployment"],
-    outcome: "Deploy complete, end-to-end web applications.",
-    iconHint: "code"
+    keyTopics: ["Java + OOP", "Spring fundamentals", "React + Node", "REST APIs", "Deployment"]
   },
   {
     id: "digital-marketing",
@@ -58,19 +48,15 @@ export const courses: Course[] = [
     category: "specialization",
     duration: "10 weeks",
     level: "Intermediate",
-    keyTopics: ["SEO/SEM", "Social Media", "Digital Literacy", "Campaigns"],
-    outcome: "Execute multi-channel digital strategies.",
-    iconHint: "globe"
+    keyTopics: ["SEO/SEM", "Social Media", "Digital Literacy", "Campaigns"]
   },
   {
     id: "graphic-design",
-    name: "Graphic Designing",
+    name: "Graphic Design",
     category: "specialization",
     duration: "8 weeks",
     level: "Beginner",
-    keyTopics: ["Design principles", "Photoshop", "Illustrator", "Asset creation"],
-    outcome: "Produce professional visual assets.",
-    iconHint: "pen-tool"
+    keyTopics: ["Design principles", "Photoshop", "Illustrator", "Asset creation"]
   },
   {
     id: "adv-finance",
@@ -78,9 +64,7 @@ export const courses: Course[] = [
     category: "specialization",
     duration: "12 weeks",
     level: "Advanced",
-    keyTopics: ["Complex modeling", "Auditing", "Advanced reconciliation", "Financial strategy"],
-    outcome: "Handle complex financial operations and strategies.",
-    iconHint: "trending-up"
+    keyTopics: ["Complex modeling", "Auditing", "Advanced reconciliation", "Financial strategy"]
   },
   {
     id: "power-bi",
@@ -88,9 +72,7 @@ export const courses: Course[] = [
     category: "modular",
     duration: "4 weeks",
     level: "Intermediate",
-    keyTopics: ["Data modeling", "DAX essentials", "Interactive dashboards", "Publishing & sharing"],
-    outcome: "Build and share interactive business dashboards.",
-    iconHint: "pie-chart"
+    keyTopics: ["Data modeling", "DAX essentials", "Interactive dashboards", "Publishing & sharing"]
   },
   {
     id: "frontend",
@@ -98,18 +80,14 @@ export const courses: Course[] = [
     category: "modular",
     duration: "6 weeks",
     level: "Beginner",
-    keyTopics: ["HTML/CSS basics", "JavaScript fundamentals", "Responsive design", "UI components"],
-    outcome: "Build responsive, interactive web interfaces.",
-    iconHint: "layout"
+    keyTopics: ["HTML/CSS basics", "JavaScript fundamentals", "Responsive design", "UI components"]
   },
   {
     id: "vibe",
-    name: "VIBE — Visual Identity, Branding & Experience",
+    name: "Visual Identity and Branding (VIBE)",
     category: "modular",
     duration: "4 weeks",
     level: "Beginner",
-    keyTopics: ["Brand foundations", "Color & type systems", "Logo & identity", "Asset kit delivery"],
-    outcome: "Design cohesive brand identities and assets.",
-    iconHint: "sparkles"
+    keyTopics: ["Brand foundations", "Color & type systems", "Logo & identity", "Asset kit delivery"]
   }
 ];
