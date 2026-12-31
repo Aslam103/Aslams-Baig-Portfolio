@@ -1,9 +1,27 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Plus } from "lucide-react";
 import { Backdrop, Mark } from "@/components/fx/Backdrop";
 import writingHands from "@/assets/bg-writing-hands.webp";
 import { Next } from "@/components/site/Next";
 import { courses, type CourseCategory } from "@/data/courses";
+
+const PATH = [
+  { stage: "Beginner", name: "Computer Foundation with AI", covers: "Computer basics and AI literacy" },
+  { stage: "Intermediate", name: "FAME", covers: "Finance and analytics fundamentals" },
+  { stage: "Advanced", name: "Data Analytics", covers: "Dashboards and business storytelling" },
+  { stage: "Expert", name: "Full Stack and AI systems", covers: "Build, deploy, automate" },
+];
+
+const VALUES = [
+  "Honesty",
+  "Growth",
+  "Practical learning",
+  "Discipline",
+  "Responsibility",
+  "Compassion",
+  "Innovation",
+  "Respect for learners",
+];
 
 const FILTERS: { id: "all" | CourseCategory; label: string }[] = [
   { id: "all", label: "All" },
@@ -75,7 +93,42 @@ export function Teaching() {
           </ul>
         </div>
       </div>
-      <div className="shell">
+      <div className="shell mt-20 lg:mt-28">
+        <h3 className="item-title">Start where you are, then climb</h3>
+        <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:items-end">
+          {PATH.map((step, index) => (
+            <li
+              key={step.stage}
+              data-reveal
+              style={{ "--i": index, "--rise": `${index * 2.25}rem` } as CSSProperties}
+              className="relative rounded-md bg-band p-6 text-band-ink lg:pb-[calc(1.5rem+var(--rise))]"
+            >
+              <span className="metal-rule grow absolute inset-x-0 top-0 block" />
+              <p className="text-brass">{step.stage}</p>
+              <p className="mt-2 font-display text-xl font-medium leading-snug">{step.name}</p>
+              <p className="mt-2 text-band-ink-2">{step.covers}</p>
+            </li>
+          ))}
+        </ol>
+        <dl data-reveal className="mt-16 grid gap-x-8 gap-y-10 lg:grid-cols-2">
+          <div>
+            <dt className="font-semibold text-emerald">Vision</dt>
+            <dd className="mt-2 max-w-[30ch] font-display text-[clamp(1.375rem,2.2vw,1.875rem)] font-medium leading-snug">
+              A practical education ecosystem where learning changes real lives.
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-emerald">Mission</dt>
+            <dd className="mt-2 max-w-[34ch] font-display text-[clamp(1.375rem,2.2vw,1.875rem)] font-medium leading-snug">
+              To simplify complex knowledge with interactive learning, emotional intelligence, AI tools
+              and clear structure.
+            </dd>
+          </div>
+          <div className="lg:col-span-2">
+            <dt className="font-semibold text-emerald">Values</dt>
+            <dd className="mt-2 text-lg text-ink-2">{VALUES.join(", ")}</dd>
+          </div>
+        </dl>
         <Next href="#ideas">What happens to the questions a class has no time for?</Next>
       </div>
     </section>

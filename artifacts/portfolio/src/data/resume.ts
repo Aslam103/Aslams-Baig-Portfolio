@@ -67,19 +67,19 @@ export const resumeData: ResumeData = {
   technicalSkills: [
     {
       group: "AI and automation",
-      items: ["n8n", "Docker", "Webhook workflows", "ChatGPT", "GitHub Copilot", "Windsurf"],
+      items: ["n8n", "Docker", "Webhook workflows", "ChatGPT", "GitHub Copilot", "Windsurf", "Chatbots"],
     },
     {
       group: "Data and finance",
-      items: ["Advanced Excel", "Power BI", "SQL basics", "Tally", "FOCUS 9", "Google Sheets"],
+      items: ["Advanced Excel", "Power BI", "DAX", "SQL basics", "Tally", "FOCUS 9", "Busy", "Miracle", "Google Sheets"],
     },
     {
       group: "Software projects",
-      items: ["Python", "FastAPI", "React", "TypeScript", "Node.js", "HTML and CSS", "WordPress", "Git"],
+      items: ["Python", "FastAPI", "React", "TypeScript", "Node.js", "REST APIs", "Java basics", "JavaScript", "HTML and CSS", "WordPress", "VS Code", "Git"],
     },
     {
       group: "Media and hardware",
-      items: ["Photoshop", "CorelDRAW", "Canva", "Adobe Premiere", "DaVinci Resolve", "PC repair", "Networking"],
+      items: ["Photoshop", "Illustrator", "CorelDRAW", "Canva", "Adobe Premiere", "DaVinci Resolve", "Filmora", "PC repair", "Networking", "Linux"],
     },
   ],
   experience: [
@@ -113,6 +113,8 @@ export const resumeData: ResumeData = {
         "Handled accounting records, vouchers, expense tracking and reconciliation.",
         "Organised interviews, screened candidates and beneficiaries, and verified documents.",
         "Counselled beneficiaries on education, self-employment and skill development.",
+        "Kept reports, databases and MIS in Microsoft Excel and Google Sheets.",
+        "Developed an internal Android app for staff.",
       ],
     },
     {
@@ -121,6 +123,20 @@ export const resumeData: ResumeData = {
       location: "Various",
       period: "6 years",
       bullets: ["Taught ICT, computer science, science and social studies across grades 4 to 10."],
+    },
+    {
+      role: "Tutor",
+      company: "Photon Institute",
+      location: "Various",
+      period: "Various",
+      bullets: ["Tutored social studies and computer science."],
+    },
+    {
+      role: "Lab assistant",
+      company: "Elegant IT",
+      location: "Yavatmal",
+      period: "2 years",
+      bullets: ["Maintained lab equipment and helped students with practical tasks."],
     },
     {
       role: "Assistant manager and accountant",
@@ -137,6 +153,7 @@ export const resumeData: ResumeData = {
       bullets: [
         "Repaired PCs and printers and set up networks.",
         "Produced social media, visual content and video.",
+        "Designed and maintained WordPress websites for small businesses.",
       ],
     },
   ],
@@ -165,8 +182,10 @@ export const resumeData: ResumeData = {
     },
   ],
   education: [
+    { degree: "Bachelor of Computer Applications (B.C.A.)", institution: "Pursuing" },
     { degree: "MS-CIT", institution: "Maharashtra State Certificate in Information Technology", detail: "84%" },
     { degree: "ADFA", institution: "Advanced Diploma in Financial Accounting and Auditing" },
+    { degree: "H.S.C. and S.S.C.", institution: "Amravati Board", detail: "2008 and 2006" },
   ],
   languages: [...personalInfo.languages],
 };

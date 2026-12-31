@@ -80,6 +80,27 @@ export const work: WorkItem[] = [
     href: "#teaching",
   },
   {
+    title: "Data analytics training",
+    detail: "Excel, Power BI and practice with real datasets",
+    fields: ["business", "technology", "people"],
+    status: "Built",
+    href: "#teaching",
+  },
+  {
+    title: "Full stack learning track",
+    detail: "Java and MERN, from first build to deployment",
+    fields: ["technology", "people"],
+    status: "Built",
+    href: "#teaching",
+  },
+  {
+    title: "Websites for small businesses",
+    detail: "Designed and maintained in WordPress",
+    fields: ["business", "technology"],
+    status: "Completed",
+    href: "#experience",
+  },
+  {
     title: "English and interview coaching",
     detail: "For learners preparing to go overseas",
     fields: ["people"],
@@ -114,4 +135,6 @@ export const plans: string[] = [
   "More student-friendly content",
   "A stronger, better-informed chatbot",
   "A digital teaching system for learners",
+  "A linked document library on this site",
+  "Clearer dashboards for data",
 ];

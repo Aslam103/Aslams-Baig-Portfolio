@@ -1,3 +1,4 @@
+import { Plus } from "lucide-react";
 import { Next } from "@/components/site/Next";
 import { experience, qualifications } from "@/data/experience";
 import { plans } from "@/data/fields";
@@ -34,9 +35,23 @@ export function Experience() {
                 <h3 className="item-title">{item.title}</h3>
                 <p className="mt-1 font-semibold text-ink-2">{item.company}</p>
               </div>
-              <p className="leading-relaxed text-ink-2 max-lg:mt-2 lg:col-span-4 lg:pt-1">
-                {item.description}
-              </p>
+              <div className="leading-relaxed text-ink-2 max-lg:mt-2 lg:col-span-4 lg:pt-1">
+                <p>{item.description}</p>
+                {item.details && (
+                  <details className="group mt-2">
+                    <summary className="focus-mark flex min-h-9 w-fit cursor-pointer list-none items-center gap-2 font-semibold text-emerald">
+                      <Plus className="size-4 group-open:rotate-45" aria-hidden />
+                      What I did there
+                      <span className="sr-only">, {item.company}</span>
+                    </summary>
+                    <ul className="mt-2 grid list-disc gap-1.5 pl-5">
+                      {item.details.map((detail) => (
+                        <li key={detail}>{detail}</li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+              </div>
             </li>
           ))}
         </ol>

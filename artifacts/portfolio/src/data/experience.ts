@@ -5,6 +5,8 @@ export interface ExperienceItem {
   /** Length of the role as stated on the résumé; left out where it is not known. */
   years?: number;
   description: string;
+  /** The day-to-day work, opened on request. */
+  details?: string[];
 }
 
 export const experience: ExperienceItem[] = [
@@ -21,6 +23,12 @@ export const experience: ExperienceItem[] = [
     period: "From 2025",
     description:
       "Technical training programmes and course design across data analytics, AI tools and digital skills.",
+    details: [
+      "Designed modular courses with hands-on labs and project work",
+      "Brought AI tools such as ChatGPT, Copilot and Windsurf into the lessons",
+      "Mentored learners on practical projects",
+      "Built n8n and Docker workflows for course operations",
+    ],
   },
   {
     title: "Office coordinator and administrator",
@@ -29,6 +37,16 @@ export const experience: ExperienceItem[] = [
     years: 2,
     description:
       "Daily operations, accounts and reconciliation, events and skill programmes, interviews, and counselling for beneficiaries.",
+    details: [
+      "Managed daily administration, documentation and office operations",
+      "Handled vouchers, expense tracking, accounting records and reconciliation",
+      "Coordinated events, educational programmes and skill development",
+      "Organised interviews, Level 1 and Level 2 screening and document verification",
+      "Counselled beneficiaries on education, self-employment and skills",
+      "Kept reports, databases and MIS in Microsoft Excel and Google Sheets",
+      "Made banners, presentations and promotional videos",
+      "Developed an internal Android app for staff",
+    ],
   },
   {
     title: "Computer instructor",
@@ -52,6 +70,12 @@ export const experience: ExperienceItem[] = [
     description: "Social studies for grades 4 to 10.",
   },
   {
+    title: "Tutor",
+    company: "Photon Institute",
+    period: "Various",
+    description: "Social studies and computer science.",
+  },
+  {
     title: "Assistant manager and accountant",
     company: "MMI Book Distribution, sub depot",
     period: "2 years",
@@ -64,6 +88,11 @@ export const experience: ExperienceItem[] = [
     period: "2 years",
     years: 2,
     description: "Social media, visual content and video for clients.",
+    details: [
+      "Ran campaigns across SEO, paid search and social media",
+      "Designed and maintained WordPress websites for small businesses",
+      "Edited promotional videos",
+    ],
   },
   {
     title: "PC repair and networking",
@@ -71,6 +100,7 @@ export const experience: ExperienceItem[] = [
     period: "10 years",
     years: 10,
     description: "Hardware, printers and networks for small businesses.",
+    details: ["Repaired and maintained PCs and printers", "Set up and supported office networks"],
   },
   {
     title: "Lab assistant",
@@ -82,6 +112,8 @@ export const experience: ExperienceItem[] = [
 ];
 
 export const qualifications = [
+  { name: "B.C.A.", detail: "Bachelor of Computer Applications, pursuing" },
   { name: "MS-CIT", detail: "Maharashtra State Certificate in Information Technology, 84%" },
   { name: "ADFA", detail: "Advanced Diploma in Financial Accounting and Auditing" },
+  { name: "H.S.C. and S.S.C.", detail: "Amravati Board, 2008 and 2006" },
 ];
