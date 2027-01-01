@@ -35,7 +35,7 @@ export function getDefaultPortfolioContent(): PortfolioContent {
     updatedAt: now(),
     sections: [
       section("hero", "hero", 0, {
-        title: "Mirza Aslam Baig",
+        title: "Mirza Aslam Bismillah Baig",
         subtitle: "AI Educator | System Builder",
         content:
           "I build practical, real-world learning systems for AI, data, and full-stack development.",

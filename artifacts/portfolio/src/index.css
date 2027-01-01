@@ -353,7 +353,7 @@
     font-weight: 700;
     line-height: 1.12;
     letter-spacing: -0.02em;
-    white-space: nowrap;
+    white-space: pre;
     transform-style: preserve-3d;
     transform: perspective(900px) rotateX(calc(6deg - var(--py, 0) * 12deg))
       rotateY(calc(-9deg + var(--px, 0) * 20deg));
