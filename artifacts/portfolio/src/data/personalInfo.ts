@@ -1,5 +1,5 @@
 export const personalInfo = {
-  name: "Mirza Aslam Baig",
+  name: "Mirza Aslam Bismillah Baig",
   location: "Hyderabad, India",
   fields: "Business. Technology. People. Ideas.",
   message:

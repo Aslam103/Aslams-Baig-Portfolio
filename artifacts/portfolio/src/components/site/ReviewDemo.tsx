@@ -4,7 +4,7 @@ type Decision = "accept" | "modify" | "reject";
 
 // Lines from my own résumé, as this site publishes them.
 const CLAIMS = [
-  { id: "name", label: "Name", read: "Mirza Aslam Baig" },
+  { id: "name", label: "Name", read: "Mirza Aslam Bismillah Baig" },
   { id: "education", label: "Education", read: "MS-CIT, 84%" },
   { id: "experience", label: "Experience", read: "Zakat Center India, Hyderabad, 2 years" },
   { id: "skills", label: "Skills", read: "Python, FastAPI, n8n, React" },

@@ -87,7 +87,7 @@ export function Hero() {
             <span className="sr-only">
               {personalInfo.name}: {personalInfo.fields}
             </span>
-            <Name3D>{personalInfo.name}</Name3D>
+            <Name3D>{personalInfo.name.replace(" Bismillah", "\nBismillah")}</Name3D>
           </h1>
           <div
             role="group"
@@ -136,7 +136,7 @@ export function Hero() {
               width={900}
               height={1086}
               fetchPriority="high"
-              alt="Mirza Aslam Baig at a desk with a laptop"
+              alt="Mirza Aslam Bismillah Baig at a desk with a laptop"
               className="relative size-full rounded-full bg-band object-cover object-[50%_18%]"
             />
             <OrbitingChannels />
