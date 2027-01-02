@@ -41,7 +41,7 @@ const LOCAL_ANSWERS: { words: string[]; reply: string }[] = [
   {
     words: ["crm", "apps script", "pdf", "case sheet"],
     reply:
-      "I built the office CRM for The Capital Group: clients, visa cases, papers, payments, tasks and reports. I also made a content and PDF manager for TWG with Google Apps Script and HTML. Open either one in the projects section; the CRM screens there use invented people.",
+      "I built the office CRM for The Capital Group: clients, visa cases, papers, payments, tasks and reports. I also made a content and PDF manager with Google Apps Script and HTML. Open either one in the projects section; the CRM screens there use invented people.",
   },
   {
     words: ["contact", "email", "phone", "number", "whatsapp", "touch", "connect", "hire"],
@@ -54,9 +54,9 @@ const LOCAL_ANSWERS: { words: string[]; reply: string }[] = [
       "I coordinate across approximately 15 companies in the Capital Group, working with different teams and leadership. My role is coordination; decisions rest with the group’s leadership.",
   },
   {
-    words: ["twg", "technoworld"],
+    words: ["training", "trainer"],
     reply:
-      "From 2025 I worked on technical training programmes and course design at TWG International in Hyderabad.",
+      "From 2025 I worked on technical training programmes and course design in Hyderabad.",
   },
   {
     words: ["project", "check", "code", "resume parser", "résumé", "github", "chatbot", "n8n", "docker", "automation"],

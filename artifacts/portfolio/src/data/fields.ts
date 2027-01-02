@@ -73,7 +73,7 @@ export const work: WorkItem[] = [
     href: "#work",
   },
   {
-    title: "Content and PDF manager for TWG",
+    title: "Content and PDF manager",
     detail: "Made with Google Apps Script and HTML",
     fields: ["technology"],
     status: "Built",

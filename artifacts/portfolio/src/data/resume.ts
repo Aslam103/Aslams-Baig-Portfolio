@@ -95,7 +95,7 @@ export const resumeData: ResumeData = {
     },
     {
       role: "Technical training and learning systems",
-      company: "TWG International",
+      company: "Training organisation",
       location: "Hyderabad",
       period: "From 2025",
       bullets: [
@@ -167,7 +167,7 @@ export const resumeData: ResumeData = {
       ],
     },
     {
-      name: "Content and PDF manager for TWG",
+      name: "Content and PDF manager",
       stack: "Google Apps Script, HTML",
       bullets: ["CRM-style tool for managing content and PDF files."],
     },

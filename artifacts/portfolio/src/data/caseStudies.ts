@@ -14,7 +14,7 @@ export interface CaseStudy {
 }
 
 // Claims are checked against the linked repository, this one or the running
-// system; the TWG entry is from Aslam's own account. No outcome numbers: none have been measured and published yet.
+// system; the content manager entry is from Aslam's own account. No outcome numbers: none have been measured and published yet.
 export const caseStudies: CaseStudy[] = [
   {
     id: "office-crm",
@@ -38,12 +38,12 @@ export const caseStudies: CaseStudy[] = [
     openPoint: "Connecting the office Gmail and a Google Sheet report is the next step. The system itself is private.",
   },
   {
-    id: "twg-content",
-    title: "Content and PDF manager for TWG",
+    id: "content-manager",
+    title: "Content and PDF manager",
     hook: "A CRM-style tool for content and PDF files, built on Google Apps Script.",
     problem: "Content and PDF files needed one organised place where they could be managed.",
     approach: "Google Apps Script runs the logic, and HTML pages give people a screen to work in.",
-    result: "A working content and PDF management system, made for TWG.",
+    result: "A working content and PDF management system with CRM-style screens.",
     flowLabel: "How the system is put together",
     flow: [
       { step: "Screen", note: "HTML pages for the user" },
