@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { Bot, FileSearch, LayoutTemplate } from "lucide-react";
+import { Bot, FileSearch, Files, LayoutTemplate, UsersRound } from "lucide-react";
 import { ConnectField } from "@/components/fx/ConnectField";
 import { Mark } from "@/components/fx/Backdrop";
 import { Modal } from "@/components/fx/Modal";
@@ -7,8 +7,15 @@ import { caseVisuals } from "@/components/site/CaseVisuals";
 import { Next } from "@/components/site/Next";
 import { toneAt } from "@/data/tones";
 import { caseStudies, type CaseStudy } from "@/data/caseStudies";
+import { work } from "@/data/fields";
+import crmDashboard from "@/assets/crm/dashboard.webp";
 
-const ICONS = [FileSearch, Bot, LayoutTemplate];
+const ICONS = [UsersRound, Files, FileSearch, Bot, LayoutTemplate];
+
+// Finished work that is shown elsewhere on the page, not in the cards above it.
+const alsoBuilt = work.filter(
+  (item) => item.status !== "Ongoing" && item.fields.includes("technology") && item.href !== "#work",
+);
 
 function Flow({ study }: { study: CaseStudy }) {
   return (
@@ -34,6 +41,7 @@ function Flow({ study }: { study: CaseStudy }) {
 }
 
 function Detail({ study }: { study: CaseStudy }) {
+  const Visual = caseVisuals[study.id];
   const parts = [
     ["The problem", study.problem],
     ["The approach", study.approach],
@@ -55,7 +63,11 @@ function Detail({ study }: { study: CaseStudy }) {
           </div>
         ))}
       </dl>
-      <div className="mt-7">{caseVisuals[study.id]?.()}</div>
+      {Visual && (
+        <div className="mt-7">
+          <Visual />
+        </div>
+      )}
       <div className="mt-8">
         <Flow study={study} />
       </div>
@@ -80,9 +92,9 @@ export function CaseStudies() {
       <ConnectField tone="light" labels={false} className="-z-10" />
       <div className="shell">
         <h2 id="work-title" data-reveal className="section-title">
-          Three systems I have <Mark>built</Mark>
+          Five systems I have <Mark>built</Mark>
         </h2>
-        <div className="mt-8 grid gap-4 lg:mt-10 lg:grid-cols-3">
+        <div className="mt-8 grid gap-4 lg:mt-10 lg:grid-cols-2">
           {caseStudies.map((study, index) => {
             const Icon = ICONS[index % ICONS.length]!;
             return (
@@ -90,12 +102,24 @@ export function CaseStudies() {
                 key={study.id}
                 data-reveal
                 style={{ ...toneAt(index), "--i": index } as CSSProperties}
-                className="role-card relative flex flex-col p-5 md:p-7"
+                className={`role-card relative flex flex-col p-5 md:p-7 ${index === 0 ? "lg:col-span-2 lg:min-h-[28rem] lg:pr-[54%]" : ""}`}
                 data-testid={`case-${study.id}`}
               >
                 <span aria-hidden className="role-icon grid size-14 place-items-center rounded-full">
                   <Icon className="size-6" strokeWidth={1.75} />
                 </span>
+                {index === 0 && (
+                  <div className="metal-frame mt-5 lg:absolute lg:right-7 lg:top-7 lg:mt-0 lg:w-[50%] lg:max-w-[38.5rem]">
+                    <img
+                      src={crmDashboard}
+                      alt="The CRM dashboard, filled with invented people and numbers"
+                      width={1440}
+                      height={900}
+                      loading="lazy"
+                      className="aspect-[16/10] w-full rounded-[calc(0.5rem-2px)] object-cover object-top"
+                    />
+                  </div>
+                )}
                 <h3 className="item-title mt-5">{study.title}</h3>
                 <p className="mt-2 text-lg leading-snug">{study.hook}</p>
                 <p className="mb-6 mt-4 text-ink-2">{study.tools.join(", ")}</p>
@@ -122,6 +146,19 @@ export function CaseStudies() {
             );
           })}
         </div>
+        <h3 data-reveal className="item-title mt-12">
+          Also built
+        </h3>
+        <ul data-reveal className="mt-4 grid gap-x-10 border-t border-rule sm:grid-cols-2">
+          {alsoBuilt.map((item) => (
+            <li key={item.title} className="border-b border-rule py-4">
+              <a href={item.href} className="link font-semibold">
+                {item.title}
+              </a>
+              <span className="mt-1 block text-ink-2">{item.detail}</span>
+            </li>
+          ))}
+        </ul>
       </div>
       <Next href="#tools">Skills</Next>
       <Modal open={open !== null} onClose={() => setOpen(null)} label={open?.title ?? "Case study"} wide>

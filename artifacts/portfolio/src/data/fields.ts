@@ -66,6 +66,27 @@ export const work: WorkItem[] = [
     href: "#now",
   },
   {
+    title: "Office CRM for The Capital Group",
+    detail: "Clients, visa cases, papers, tasks and reports",
+    fields: ["business", "technology"],
+    status: "Built",
+    href: "#work",
+  },
+  {
+    title: "Content and PDF manager",
+    detail: "Made with Google Apps Script and HTML",
+    fields: ["technology"],
+    status: "Built",
+    href: "#work",
+  },
+  {
+    title: "Website pages for the group’s companies",
+    detail: "Company pages on 1909.co.in",
+    fields: ["business", "technology"],
+    status: "Built",
+    href: "#websites",
+  },
+  {
     title: "Resume Intelligence System",
     detail: "Turns résumés into reviewed, structured data",
     fields: ["business", "technology"],

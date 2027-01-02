@@ -95,7 +95,7 @@ export const resumeData: ResumeData = {
     },
     {
       role: "Technical training and learning systems",
-      company: "TWG International",
+      company: "Training organisation",
       location: "Hyderabad",
       period: "From 2025",
       bullets: [
@@ -158,6 +158,19 @@ export const resumeData: ResumeData = {
     },
   ],
   projects: [
+    {
+      name: "Office CRM for The Capital Group",
+      stack: "Node.js, Express, SQLite, JavaScript",
+      bullets: [
+        "Private system for clients, visa cases, papers, payments, tasks and reports, with a separate view for each role.",
+        "Opens the case, sets the first tasks and a closing date automatically. Developed with AI coding tools.",
+      ],
+    },
+    {
+      name: "Content and PDF manager",
+      stack: "Google Apps Script, HTML",
+      bullets: ["CRM-style tool for managing content and PDF files."],
+    },
     {
       name: "Resume Intelligence System",
       stack: "Python, FastAPI, Tesseract OCR, pdfplumber, OpenCV, Pydantic",

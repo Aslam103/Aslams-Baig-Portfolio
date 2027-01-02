@@ -6,7 +6,7 @@ import { personalInfo } from "@/data/personalInfo";
 const FACTS = [
   ["Experience", `${personalInfo.experience} in offices, classrooms and technology`],
   ["Now", "Coordinating across approximately 15 companies in the Capital Group"],
-  ["Builds", "Python and FastAPI pipelines, n8n automations, React and TypeScript sites"],
+  ["Builds", "An office CRM, Python pipelines, n8n and Google Apps Script automations, React sites"],
   ["Teaches", "Technology, accounting, English and overseas interview preparation"],
   ["Speaks", personalInfo.languages.join(", ")],
   ["Planning", `${plans.join(", ")}.`],

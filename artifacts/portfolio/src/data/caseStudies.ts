@@ -13,9 +13,46 @@ export interface CaseStudy {
   openPoint: string;
 }
 
-// Every claim here can be checked against the linked repository or against
-// this one. No outcome numbers: none have been measured and published yet.
+// Claims are checked against the linked repository, this one or the running
+// system; the content manager entry is from Aslam's own account. No outcome numbers: none have been measured and published yet.
 export const caseStudies: CaseStudy[] = [
+  {
+    id: "office-crm",
+    title: "Office CRM for The Capital Group",
+    hook: "One place for clients, visa cases, papers, payments, tasks and reports.",
+    problem:
+      "A visa case passes through many hands. Its details, papers, payments and next steps have to stay together, and each person should see only their own part.",
+    approach:
+      "Each role has its own view: admin, employee, intern, partner and client. Saving an overseas client opens the case and its Case Sheet. The first tasks, their dates and a closing date are then set automatically.",
+    result:
+      "A private web system, live for the office since January 2027. It has a dashboard with charts, a nine-part Case Sheet, a folder for each client, daily, weekly and monthly reports, and a client portal. Developed with AI coding tools.",
+    flowLabel: "How a case moves through the CRM",
+    flow: [
+      { step: "Add", note: "Client, country and visa type" },
+      { step: "Assign", note: "First tasks with dates and times" },
+      { step: "Collect", note: "Papers sorted into the client’s folder" },
+      { step: "Track", note: "Case Sheet, payments and alerts" },
+      { step: "Report", note: "Daily, weekly and monthly" },
+    ],
+    tools: ["Node.js", "Express", "SQLite", "JavaScript", "Nginx"],
+    openPoint: "Connecting the office Gmail and a Google Sheet report is the next step. The system itself is private.",
+  },
+  {
+    id: "content-manager",
+    title: "Content and PDF manager",
+    hook: "A CRM-style tool for content and PDF files, built on Google Apps Script.",
+    problem: "Content and PDF files needed one organised place where they could be managed.",
+    approach: "Google Apps Script runs the logic, and HTML pages give people a screen to work in.",
+    result: "A working content and PDF management system with CRM-style screens.",
+    flowLabel: "How the system is put together",
+    flow: [
+      { step: "Screen", note: "HTML pages for the user" },
+      { step: "Logic", note: "Google Apps Script files" },
+      { step: "Content", note: "Content and PDFs, managed in one place" },
+    ],
+    tools: ["Google Apps Script", "HTML"],
+    openPoint: "Its screens are not shown here yet.",
+  },
   {
     id: "resume-intelligence",
     title: "Resume Intelligence System",

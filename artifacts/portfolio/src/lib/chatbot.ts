@@ -39,6 +39,11 @@ export async function sendMessageToAI(message: string, history: ChatMessage[]): 
 // itself says, so keep the two in step.
 const LOCAL_ANSWERS: { words: string[]; reply: string }[] = [
   {
+    words: ["crm", "apps script", "pdf", "case sheet"],
+    reply:
+      "I built the office CRM for The Capital Group: clients, visa cases, papers, payments, tasks and reports. I also made a content and PDF manager with Google Apps Script and HTML. Open either one in the projects section; the CRM screens there use invented people.",
+  },
+  {
     words: ["contact", "email", "phone", "number", "whatsapp", "touch", "connect", "hire"],
     reply:
       "Use “Show email address” in the contact section at the end of this page. You can also reach me on Instagram at @pages_of_impact.",
@@ -49,14 +54,14 @@ const LOCAL_ANSWERS: { words: string[]; reply: string }[] = [
       "I coordinate across approximately 15 companies in the Capital Group, working with different teams and leadership. My role is coordination; decisions rest with the group’s leadership.",
   },
   {
-    words: ["twg", "technoworld"],
+    words: ["training", "trainer"],
     reply:
-      "From 2025 I worked on technical training programmes and course design at TWG International in Hyderabad.",
+      "From 2025 I worked on technical training programmes and course design in Hyderabad.",
   },
   {
     words: ["project", "check", "code", "resume parser", "résumé", "github", "chatbot", "n8n", "docker", "automation"],
     reply:
-      "Two projects have public code on GitHub (@Aslam103): the Resume Intelligence System and this website with its content manager. The student support chatbot, built with n8n and Docker, has no public demo yet.",
+      "I have built five systems: an office CRM, a content and PDF manager, a résumé system, a student chatbot and this website. Two have public code on GitHub (@Aslam103): the Resume Intelligence System and this website with its content manager. The student support chatbot runs on n8n and Docker.",
   },
   {
     words: ["teach", "course", "learn", "english", "interview", "ielts", "student", "philosophy"],
