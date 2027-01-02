@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CrmScreens } from "@/components/site/CrmScreens";
 import { ReviewDemo } from "@/components/site/ReviewDemo";
 
 // What each system does, with content from this site.
@@ -66,6 +67,7 @@ function CmsVisual() {
 }
 
 export const caseVisuals: Record<string, () => ReactNode> = {
+  "office-crm": CrmScreens,
   "resume-intelligence": ReviewDemo,
   "support-chatbot": ChatVisual,
   "portfolio-cms": CmsVisual,
