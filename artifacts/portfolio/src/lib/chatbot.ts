@@ -54,9 +54,9 @@ const LOCAL_ANSWERS: { words: string[]; reply: string }[] = [
       "I coordinate across approximately 15 companies in the Capital Group, working with different teams and leadership. My role is coordination; decisions rest with the group’s leadership.",
   },
   {
-    words: ["training", "trainer"],
+    words: ["twg", "technoworld"],
     reply:
-      "From 2025 I worked on technical training programmes and course design in Hyderabad.",
+      "From 2025 I worked on technical training programmes and course design at TWG International in Hyderabad.",
   },
   {
     words: ["project", "check", "code", "resume parser", "résumé", "github", "chatbot", "n8n", "docker", "automation"],

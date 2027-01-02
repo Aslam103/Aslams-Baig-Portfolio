@@ -45,7 +45,7 @@ export const experience: ExperienceItem[] = [
     title: "Technical training and learning systems",
     icon: BrainCircuit,
     field: "technology",
-    company: "Training organisation, Hyderabad",
+    company: "TWG International, Hyderabad",
     period: "From 2025",
     description:
       "Technical training programmes and course design across data analytics, AI tools and digital skills.",
