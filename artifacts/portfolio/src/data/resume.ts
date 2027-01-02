@@ -95,7 +95,7 @@ export const resumeData: ResumeData = {
     },
     {
       role: "Technical training and learning systems",
-      company: "Training organisation",
+      company: "TWG International",
       location: "Hyderabad",
       period: "From 2025",
       bullets: [
